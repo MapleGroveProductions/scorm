@@ -1,0 +1,72 @@
+# PowerPoint to SCORM Converter
+
+## Overview
+
+This is a full-stack web application that converts PowerPoint (.pptx) files into SCORM 1.2 compliant e-learning packages. The application provides a user-friendly interface for uploading PowerPoint presentations, configuring conversion settings, and downloading the resulting SCORM packages that can be deployed to any LMS (Learning Management System).
+
+The system extracts slides from PowerPoint files, converts them to images, and packages them into interactive SCORM courses with navigation controls, progress tracking, and LMS compatibility features.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter for client-side routing
+- **UI Components**: Radix UI primitives with shadcn/ui component library
+- **Styling**: Tailwind CSS with CSS custom properties for theming
+- **State Management**: TanStack Query for server state management
+- **Form Handling**: React Hook Form with Zod validation
+- **Build Tool**: Vite with React plugin
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **File Processing**: Multer for file uploads with size and type validation
+- **PowerPoint Processing**: Custom service using JSZip for extracting PPTX content
+- **Image Processing**: Sharp library for slide image conversion and optimization
+- **SCORM Generation**: Custom service for creating SCORM 1.2 compliant packages
+- **Archive Creation**: Archiver library for creating zip packages
+
+### Data Storage Solutions
+- **Database**: PostgreSQL with Drizzle ORM for type-safe database operations
+- **In-Memory Storage**: MemStorage class for development/testing scenarios
+- **File Storage**: Local filesystem for temporary files and generated packages
+- **Schema Management**: Drizzle Kit for database migrations and schema management
+
+### Authentication and Authorization
+- **Current State**: No authentication system implemented
+- **Session Management**: Express sessions with cookie-based storage
+- **File Access**: Direct file serving with no access controls
+
+### Processing Pipeline
+- **Upload Pipeline**: File validation → Temporary storage → Database record creation
+- **Conversion Pipeline**: PPTX extraction → Slide processing → Image generation → SCORM packaging
+- **Progress Tracking**: Real-time status updates through polling mechanism
+- **Error Handling**: Comprehensive error capture and user feedback
+
+## External Dependencies
+
+### Database Services
+- **Neon Database**: PostgreSQL hosting service configured via DATABASE_URL
+- **Connection**: @neondatabase/serverless for edge-compatible database connections
+
+### File Processing Libraries
+- **JSZip**: PowerPoint file extraction and SCORM package creation
+- **Sharp**: High-performance image processing for slide conversion
+- **Archiver**: Creation of final SCORM zip packages
+- **Multer**: Multipart form data handling for file uploads
+
+### Frontend Libraries
+- **TanStack Query**: Server state synchronization and caching
+- **Radix UI**: Accessible component primitives for complex UI elements
+- **Tailwind CSS**: Utility-first CSS framework with custom design system
+- **Wouter**: Lightweight client-side routing solution
+
+### Development Tools
+- **Vite**: Fast build tool with hot module replacement
+- **TypeScript**: Static type checking across frontend and backend
+- **ESBuild**: Fast JavaScript bundler for production builds
+- **Replit Integration**: Development environment optimizations and runtime error handling
