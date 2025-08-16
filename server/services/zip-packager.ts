@@ -4,7 +4,7 @@ import * as JSZip from 'jszip';
 
 export class ZipPackager {
   async createZip(sourceDir: string, outputPath: string): Promise<string> {
-    const zip = new JSZip();
+    const zip = new JSZip.default();
     
     // Add all files from source directory to zip
     await this.addDirectoryToZip(zip, sourceDir, '');
@@ -22,7 +22,7 @@ export class ZipPackager {
     return outputPath;
   }
   
-  private async addDirectoryToZip(zip: JSZip, dirPath: string, relativePath: string): Promise<void> {
+  private async addDirectoryToZip(zip: JSZip.default, dirPath: string, relativePath: string): Promise<void> {
     const items = fs.readdirSync(dirPath);
     
     for (const item of items) {

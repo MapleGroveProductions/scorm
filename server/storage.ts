@@ -31,6 +31,7 @@ export class MemStorage implements IStorage {
       errorMessage: null,
       createdAt: new Date(),
       completedAt: null,
+      settings: insertConversion.settings || {},
     };
     this.conversions.set(id, conversion);
     return conversion;

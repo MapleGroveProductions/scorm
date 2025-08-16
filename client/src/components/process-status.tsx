@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { apiRequest } from "@/lib/queryClient";
+import { apiFileUpload } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Upload, Settings, Code, Download, Play } from "lucide-react";
 
@@ -30,7 +30,7 @@ export function ProcessStatus({
       formData.append('file', selectedFile);
       formData.append('settings', JSON.stringify(settings));
 
-      const response = await apiRequest('POST', '/api/upload', formData);
+      const response = await apiFileUpload('POST', '/api/upload', formData);
       return response.json();
     },
     onSuccess: (data) => {

@@ -21,7 +21,7 @@ export class PPTXProcessor {
   }
 
   async processPPTX(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
-    const zip = new JSZip();
+    const zip = new JSZip.default();
     const fileBuffer = fs.readFileSync(filePath);
     const pptxZip = await zip.loadAsync(fileBuffer);
 
@@ -41,7 +41,7 @@ export class PPTXProcessor {
     return slides;
   }
 
-  private async extractSlideRelationships(pptxZip: JSZip): Promise<string[]> {
+  private async extractSlideRelationships(pptxZip: JSZip.default): Promise<string[]> {
     try {
       // Get presentation.xml to find slide relationships
       const presentationFile = pptxZip.file('ppt/presentation.xml');
