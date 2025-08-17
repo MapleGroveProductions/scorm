@@ -121,31 +121,24 @@
             justify-content: space-between;
             gap: 20px;
             width: 100%;
-            max-width: 800px;
+            max-width: 900px;
+            padding: 0 20px;
         }
         
         .progress-left {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 5px;
-            flex: 1;
-        }
-        
-        .progress-center {
-            display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
-            gap: 5px;
-            flex: 2;
-            max-width: 300px;
+            gap: 15px;
+            flex: 1;
+            min-width: 0;
         }
         
         .progress-right {
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            flex: 1;
+            flex: 0 0 auto;
         }
         
         .slide-counter {
@@ -156,7 +149,11 @@
         }
         
         .progress-container {
-            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            max-width: 300px;
         }
         
         .progress-bar {
@@ -265,15 +262,23 @@
             .progress-info {
                 flex-direction: column;
                 gap: 10px;
+                padding: 0 10px;
             }
             
-            .progress-left,
-            .progress-center,
-            .progress-right {
-                flex: none;
-                width: 100%;
+            .progress-left {
+                flex-direction: column;
                 align-items: center;
+                gap: 10px;
+                width: 100%;
+            }
+            
+            .progress-right {
+                width: 100%;
                 justify-content: center;
+            }
+            
+            .progress-container {
+                max-width: 100%;
             }
         }
         
@@ -296,8 +301,6 @@
             <div class="progress-info">
                 <div class="progress-left">
                     <div id="slideCounter" class="slide-counter">Slide 1 of {{TOTAL_SLIDES}}</div>
-                </div>
-                <div class="progress-center">
                     <div class="progress-container">
                         <div class="progress-bar">
                             <div id="progressFill" class="progress-fill" style="width: {{INITIAL_PROGRESS}}%"></div>

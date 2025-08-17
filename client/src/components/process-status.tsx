@@ -282,28 +282,7 @@ export function ProcessStatus({
         </Button>
       )}
 
-      {allStepsCompleted && conversion?.status === 'completed' && (
-        <div className="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4 mt-6">
-          <Button 
-            onClick={() => window.open(`/api/download/${conversionId}`, '_blank')} 
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold"
-            data-testid="button-download-scorm"
-          >
-            <Download className="w-5 h-5 mr-2" />
-            Download SCORM Package
-          </Button>
-          
-          <Button 
-            onClick={() => window.location.reload()}
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold"
-            data-testid="button-convert-another"
-          >
-            Convert Another Course
-          </Button>
-        </div>
-      )}
+
     </div>
   );
 }
