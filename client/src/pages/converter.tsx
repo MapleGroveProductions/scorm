@@ -147,40 +147,38 @@ export default function Converter() {
         </div>
 
         {/* Technical Specifications */}
-        <div className="technical-specs py-16 px-8 bg-gray-50 rounded-xl my-16">
-          <h3 className="text-xl font-bold text-gray-900 mb-8 text-center">Technical Specifications</h3>
-          
-          <div className="specs-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 xl:gap-12 max-w-6xl mx-auto">
-            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
-              <div className="spec-icon scorm-icon w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-5">
-                <Code className="w-7 h-7 text-blue-600" />
-              </div>
-              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">SCORM 1.2</h4>
-              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Most widely supported SCORM version across all LMS platforms</p>
-            </div>
+        <div className="technical-specs py-10 px-8 bg-gradient-to-br from-gray-50 to-white my-10 border-t border-b border-gray-200">
+          <div className="specs-container max-w-4xl mx-auto text-center">
+            <h3 className="specs-title text-2xl font-semibold text-gray-900 mb-8">Technical Specifications</h3>
             
-            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
-              <div className="spec-icon html5-icon w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-5">
-                <Smartphone className="w-7 h-7 text-green-600" />
+            <div className="specs-grid flex justify-center items-center flex-wrap gap-6 md:gap-8">
+              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
+                <div className="spec-icon w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
+                  <Code className="w-4 h-4 text-blue-600" />
+                </div>
+                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">SCORM 1.2</span>
               </div>
-              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">HTML5 Player</h4>
-              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Responsive design works on desktop, tablet, and mobile devices</p>
-            </div>
-            
-            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
-              <div className="spec-icon browser-icon w-16 h-16 bg-purple-50 rounded-xl flex items-center justify-center mx-auto mb-5">
-                <Globe className="w-7 h-7 text-purple-600" />
+              
+              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
+                <div className="spec-icon w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
+                  <Smartphone className="w-4 h-4 text-green-600" />
+                </div>
+                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">HTML5 Player</span>
               </div>
-              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">Cross-Browser</h4>
-              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Compatible with Chrome, Firefox, Safari, Edge, and Internet Explorer 11+</p>
-            </div>
-            
-            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
-              <div className="spec-icon tracking-icon w-16 h-16 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-5">
-                <TrendingUp className="w-7 h-7 text-orange-600" />
+              
+              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
+                <div className="spec-icon w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center">
+                  <Globe className="w-4 h-4 text-purple-600" />
+                </div>
+                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">Cross-Browser</span>
               </div>
-              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">Progress Tracking</h4>
-              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Automatic completion detection and progress reporting to LMS</p>
+              
+              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
+                <div className="spec-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center">
+                  <TrendingUp className="w-4 h-4 text-orange-600" />
+                </div>
+                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">Progress Tracking</span>
+              </div>
             </div>
           </div>
         </div>

@@ -1,0 +1,209 @@
+# REDESIGN TECHNICAL SPECIFICATIONS - SLEEK & MODERN
+
+## PROBLEM
+Current design is too boxy, too much spacing, and doesn't look modern or sleek.
+
+## SOLUTION: Clean Horizontal Layout
+
+### OPTION 1: Sleek Horizontal Icons (RECOMMENDED)
+```css
+.technical-specs {
+  padding: 40px 30px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  margin: 40px 0;
+  border-top: 1px solid #e9ecef;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.specs-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.specs-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.specs-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  background: white;
+  border-radius: 50px;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  min-width: 200px;
+  justify-content: center;
+}
+
+.spec-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border-color: #4285f4;
+}
+
+.spec-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.spec-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #2c3e50;
+  white-space: nowrap;
+}
+```
+
+### OPTION 2: Ultra-Minimal Badge Style
+```css
+.technical-specs {
+  padding: 30px;
+  background: #ffffff;
+  margin: 30px 0;
+}
+
+.specs-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.specs-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 25px;
+}
+
+.specs-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.spec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #495057;
+  transition: all 0.2s ease;
+}
+
+.spec-badge:hover {
+  background: #e9ecef;
+  border-color: #4285f4;
+  color: #2c3e50;
+}
+
+.spec-badge-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.7;
+}
+```
+
+### OPTION 3: Clean List with Separators
+```css
+.technical-specs {
+  padding: 35px 30px;
+  background: #fafbfc;
+  margin: 35px 0;
+}
+
+.specs-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.specs-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 25px;
+}
+
+.specs-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  color: #495057;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  font-weight: 500;
+}
+
+.spec-item:not(:last-child)::after {
+  content: "•";
+  margin-left: 20px;
+  color: #4285f4;
+  font-weight: bold;
+}
+
+.spec-icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.8;
+}
+```
+
+## RECOMMENDED: Option 1 (Sleek Horizontal Icons)
+**Why it works:**
+- ✅ **Modern pill-shaped design** (contemporary)
+- ✅ **Compact spacing** (not wasteful)
+- ✅ **Clean hover effects** (interactive)
+- ✅ **Professional appearance** (business-ready)
+- ✅ **Responsive friendly** (adapts well)
+
+### Responsive Behavior
+```css
+@media (max-width: 768px) {
+  .specs-grid {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .spec-item {
+    min-width: 250px;
+  }
+}
+```
+
+## GOAL
+Sleek, modern technical specs that don't waste space but still look professional and engaging.
