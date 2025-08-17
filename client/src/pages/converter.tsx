@@ -37,6 +37,21 @@ export default function Converter() {
         </div>
       </header>
 
+      {/* Sticky Progress Bar - Only show during conversion */}
+      {conversionId && (
+        <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <ProcessStatus 
+              selectedFile={selectedFile}
+              settings={settings}
+              conversionId={conversionId}
+              onConversionStart={setConversionId}
+              data-testid="sticky-process-status"
+            />
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -56,13 +71,24 @@ export default function Converter() {
 
           {/* Right Column - Status and Compatibility */}
           <div className="space-y-6">
-            <ProcessStatus 
-              selectedFile={selectedFile}
-              settings={settings}
-              conversionId={conversionId}
-              onConversionStart={setConversionId}
-              data-testid="process-status"
-            />
+            {/* Only show process status in sidebar when NOT converting */}
+            {!conversionId && (
+              <ProcessStatus 
+                selectedFile={selectedFile}
+                settings={settings}
+                conversionId={conversionId}
+                onConversionStart={setConversionId}
+                data-testid="process-status"
+              />
+            )}
+
+            {/* Show download section when converting or completed */}
+            {conversionId && (
+              <DownloadSection 
+                conversionId={conversionId}
+                data-testid="download-section"
+              />
+            )}
 
             {/* LMS Compatibility */}
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
