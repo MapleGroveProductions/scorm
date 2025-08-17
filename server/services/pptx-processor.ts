@@ -36,14 +36,16 @@ export class PPTXProcessor {
     console.log('Starting PowerPoint processing with iLovePDF API...');
     
     // Method 1: Try iLovePDF API conversion (preferred)
-    try {
-      const apiAvailable = await this.ilovePdfService.checkAPIStatus();
-      if (apiAvailable) {
+    if (process.env.ILOVEPDF_API_KEY) {
+      try {
         console.log('Using iLovePDF API for conversion...');
         return await this.convertWithILovePDF(filePath, settings);
+      } catch (error: any) {
+        console.error('iLovePDF API conversion failed:', error?.message);
+        console.log('Falling back to local methods...');
       }
-    } catch (error) {
-      console.log('iLovePDF API not available, falling back to local methods...');
+    } else {
+      console.log('iLovePDF API key not available, using local methods...');
     }
 
     // Method 2: Try LibreOffice conversion if available

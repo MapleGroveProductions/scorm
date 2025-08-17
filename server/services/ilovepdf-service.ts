@@ -18,62 +18,91 @@ export class ILovePDFService {
   }
 
   async convertPowerPointToImages(pptxPath: string, outputDir: string): Promise<string[]> {
-    console.log('Starting PowerPoint to image conversion with iLovePDF API...');
+    console.log('🚀 Starting iLovePDF API conversion: PPTX → PDF → JPG');
+    console.log(`📁 Input file: ${pptxPath}`);
+    console.log(`📂 Output directory: ${outputDir}`);
+
+    if (!this.apiKey) {
+      throw new Error('iLovePDF API key is required');
+    }
 
     try {
-      // Step 1: Convert PPTX to PDF
-      console.log('Step 1: Converting PPTX to PDF...');
+      // Step 1: Convert PPTX to PDF using office tool
+      console.log('🔄 Step 1: Converting PPTX to PDF with iLovePDF office tool...');
       const pdfPath = await this.convertOfficeToPDF(pptxPath, outputDir);
+      console.log(`✅ PDF created: ${pdfPath}`);
       
-      // Step 2: Convert PDF to JPG images
-      console.log('Step 2: Converting PDF to JPG images...');
+      // Step 2: Convert PDF to JPG images using pdfjpg tool
+      console.log('🔄 Step 2: Converting PDF to JPG images with iLovePDF pdfjpg tool...');
       const imageFiles = await this.convertPDFToImages(pdfPath, outputDir);
       
-      console.log(`Successfully converted to ${imageFiles.length} slide images`);
+      console.log(`🎉 SUCCESS: Generated ${imageFiles.length} slide images using iLovePDF API`);
       return imageFiles;
 
     } catch (error: any) {
-      console.error('Error in iLovePDF conversion:', error);
-      throw new Error(`iLovePDF conversion failed: ${error?.message || 'Unknown error'}`);
+      console.error('❌ iLovePDF API conversion failed:', error);
+      throw new Error(`iLovePDF API failed: ${error?.message || 'Unknown error'}`);
     }
   }
 
   private async convertOfficeToPDF(pptxPath: string, outputDir: string): Promise<string> {
+    console.log('📝 Starting office → PDF conversion task...');
+    
     // Start office to PDF task
-    const task = await this.startTask('officepdf');
+    const task = await this.startTask('office');
+    console.log(`📋 Created task: ${task.task} on server: ${task.server}`);
     
     // Upload PPTX file
+    console.log('📤 Uploading PPTX file to iLovePDF...');
     const uploadResponse = await this.uploadFile(task, pptxPath);
+    console.log('✅ File uploaded successfully');
     
     // Process the conversion
+    console.log('⚙️ Processing PPTX → PDF conversion...');
     await this.processTask(task);
+    console.log('✅ Conversion completed');
     
     // Download the PDF
     const pdfPath = path.join(outputDir, 'converted.pdf');
+    console.log('📥 Downloading converted PDF...');
     await this.downloadFile(task, pdfPath);
+    console.log(`✅ PDF saved to: ${pdfPath}`);
     
     return pdfPath;
   }
 
   private async convertPDFToImages(pdfPath: string, outputDir: string): Promise<string[]> {
+    console.log('🖼️ Starting PDF → JPG conversion task...');
+    
     // Start PDF to JPG task
     const task = await this.startTask('pdfjpg');
+    console.log(`📋 Created pdfjpg task: ${task.task} on server: ${task.server}`);
     
     // Upload PDF file
+    console.log('📤 Uploading PDF file to iLovePDF...');
     const uploadResponse = await this.uploadFile(task, pdfPath);
+    console.log('✅ PDF uploaded successfully');
     
     // Process the conversion with high quality settings
+    console.log('⚙️ Processing PDF → JPG conversion with high quality...');
     await this.processTask(task, {
       pdfjpg_mode: 'pages',
       quality: 'high'
     });
+    console.log('✅ JPG conversion completed');
     
     // Download the ZIP file containing images
     const zipPath = path.join(outputDir, 'images.zip');
+    console.log('📥 Downloading JPG images ZIP file...');
     await this.downloadFile(task, zipPath);
+    console.log(`✅ ZIP file saved to: ${zipPath}`);
     
     // Extract images from ZIP
-    return await this.extractImagesFromZip(zipPath, outputDir);
+    console.log('📦 Extracting slide images from ZIP...');
+    const imageFiles = await this.extractImagesFromZip(zipPath, outputDir);
+    console.log(`✅ Extracted ${imageFiles.length} slide images`);
+    
+    return imageFiles;
   }
 
   private async startTask(tool: string): Promise<ILovePDFTask> {
@@ -218,16 +247,19 @@ export class ILovePDFService {
 
   async checkAPIStatus(): Promise<boolean> {
     try {
-      const response = await fetch(`${this.baseUrl}/start/officepdf`, {
+      console.log('🔍 Checking iLovePDF API status...');
+      const response = await fetch(`${this.baseUrl}/start/office`, {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${this.apiKey}`
         }
       });
 
-      return response.ok;
-    } catch (error) {
-      console.error('iLovePDF API check failed:', error);
+      const isOk = response.ok;
+      console.log(`📡 API Status: ${isOk ? '✅ Available' : '❌ Unavailable'} (${response.status})`);
+      return isOk;
+    } catch (error: any) {
+      console.error('❌ iLovePDF API check failed:', error?.message);
       return false;
     }
   }
