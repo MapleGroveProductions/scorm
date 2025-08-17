@@ -160,28 +160,70 @@ export class ILovePDFService {
     
     const token = await this.getAuthToken();
     
-    const response = await fetch(`${this.baseUrl}/start/${tool}`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
+    // Add retry logic for temporary failures
+    let attempts = 0;
+    const maxAttempts = 3;
+    
+    while (attempts < maxAttempts) {
+      attempts++;
+      console.log(`🔄 Attempt ${attempts}/${maxAttempts} for ${tool} task...`);
+      
+      try {
+        // Test different endpoint formats based on documentation
+        const response = await fetch(`${this.baseUrl}/start/${tool}`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        console.log(`📡 API Response Status: ${response.status}`);
+        console.log(`📡 API Response Headers:`, Object.fromEntries(response.headers.entries()));
+
+        if (response.ok) {
+          const data: any = await response.json();
+          console.log(`📋 Task Created Successfully:`, data);
+          return {
+            server: data.server,
+            task: data.task
+          };
+        }
+
+        // Handle specific error cases
+        const errorText = await response.text();
+        console.error(`❌ API Error Response (${response.status}):`, errorText);
+        
+        if (response.status === 404) {
+          throw new Error(`iLovePDF endpoint not found. Tool '${tool}' may not be available or URL is incorrect.`);
+        } else if (response.status === 429) {
+          // Rate limited - wait before retry
+          if (attempts < maxAttempts) {
+            console.log(`⏳ Rate limited, waiting 2 seconds before retry...`);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            continue;
+          }
+        } else if (response.status >= 500) {
+          // Server error - retry
+          if (attempts < maxAttempts) {
+            console.log(`⏳ Server error, waiting before retry...`);
+            await new Promise(resolve => setTimeout(resolve, 1000 * attempts));
+            continue;
+          }
+        }
+        
+        throw new Error(`Failed to start ${tool} task: ${response.status} ${errorText}`);
+        
+      } catch (error: any) {
+        if (attempts === maxAttempts) {
+          throw error;
+        }
+        console.log(`⏳ Network error, retrying... (${error.message})`);
+        await new Promise(resolve => setTimeout(resolve, 1000 * attempts));
       }
-    });
-
-    console.log(`📡 API Response Status: ${response.status}`);
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error(`❌ API Error Response:`, errorText);
-      throw new Error(`Failed to start ${tool} task: ${response.status} ${errorText}`);
     }
-
-    const data: any = await response.json();
-    console.log(`📋 Task Created Successfully:`, data);
-    return {
-      server: data.server,
-      task: data.task
-    };
+    
+    throw new Error(`Failed to start ${tool} task after ${maxAttempts} attempts`);
   }
 
   private async uploadFile(task: ILovePDFTask, filePath: string): Promise<any> {

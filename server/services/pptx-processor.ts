@@ -8,6 +8,7 @@ import { promisify } from 'util';
 import * as yauzl from 'yauzl';
 import { ConversionSettings } from '@shared/schema';
 import { ILovePDFService } from './ilovepdf-service';
+import { OfficialILovePDFService } from './ilovepdf-official';
 
 const execAsync = promisify(exec);
 
@@ -75,8 +76,9 @@ export class PPTXProcessor {
 
       console.log('📤 Uploading file to iLovePDF...');
 
-      // Convert PPTX to images using iLovePDF
-      const imageFiles = await this.ilovePdfService.convertPowerPointToImages(filePath, outputDir);
+      // Convert PPTX to images using Official iLovePDF library
+      const officialService = new OfficialILovePDFService();
+      const imageFiles = await officialService.convertPowerPointToImages(filePath, outputDir);
       
       if (imageFiles.length === 0) {
         throw new Error('No images generated from PowerPoint file');
