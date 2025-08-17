@@ -197,17 +197,24 @@ export class ILovePDFService {
     });
     
     // Read file content to validate it's not corrupted
+    let fileBuffer: Buffer;
     try {
-      const fileBuffer = fs.readFileSync(filePath);
+      fileBuffer = fs.readFileSync(filePath);
       console.log(`📊 File buffer validation:`, {
         bufferSize: fileBuffer.length,
         isValidBuffer: Buffer.isBuffer(fileBuffer),
-        firstBytes: fileBuffer.slice(0, 10).toString('hex')
+        firstBytes: fileBuffer.slice(0, 10).toString('hex'),
+        lastBytes: fileBuffer.slice(-10).toString('hex')
       });
       
       if (fileBuffer.length === 0) {
         throw new Error('File buffer is empty');
       }
+      
+      // Check if this looks like a PPTX file (should start with PK signature)
+      const isPKZip = fileBuffer.slice(0, 2).toString('hex') === '504b';
+      console.log(`📦 File format check: isPKZip=${isPKZip}, signature=${fileBuffer.slice(0, 4).toString('hex')}`);
+      
     } catch (error) {
       console.error('❌ File reading error:', error);
       throw new Error(`Cannot read file: ${error}`);
@@ -222,14 +229,26 @@ export class ILovePDFService {
     // Ensure proper file extension and content type for iLovePDF
     const properFileName = fileName.endsWith('.pptx') ? fileName : `${fileName}.pptx`;
     
-    // Use file stream for upload
-    const fileStream = fs.createReadStream(filePath);
-    form.append('file', fileStream, {
+    // Try different FormData approaches to debug the issue
+    console.log(`📁 FormData approach: Using file buffer directly`);
+    
+    // Approach 1: Use file buffer directly (more reliable than streams)
+    form.append('file', fileBuffer, {
       filename: properFileName,
       contentType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
     });
     
     console.log(`📁 Uploading file: ${properFileName} (${fileSize} bytes)`);
+    console.log(`📋 FormData validation:`);
+    
+    // Debug FormData contents
+    try {
+      const formHeaders = form.getHeaders();
+      console.log(`📄 FormData headers:`, formHeaders);
+      console.log(`📏 Content-Length:`, formHeaders['content-length'] || 'Not set');
+    } catch (error) {
+      console.error('❌ FormData headers error:', error);
+    }
 
     const response = await fetch(`https://${task.server}/v1/upload`, {
       method: 'POST',
@@ -250,6 +269,12 @@ export class ILovePDFService {
 
     const result = await response.json();
     console.log(`✅ Upload Success:`, result);
+    
+    // Validate upload result has file information
+    if (!result.server_filename && !result.filename) {
+      console.warn('⚠️ Upload result missing filename - this may cause processing issues');
+    }
+    
     return result;
   }
 

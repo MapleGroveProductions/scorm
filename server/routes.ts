@@ -124,6 +124,15 @@ async function processConversion(conversionId: string, filePath: string, setting
     
     console.log(`📁 Copying file with proper extension: ${path.basename(filePath)} → ${properFileName}`);
     fs.copyFileSync(filePath, pptxFilePath);
+    
+    // Validate the copied file
+    const copiedStats = fs.statSync(pptxFilePath);
+    console.log(`📊 Copied file validation:`, {
+      originalSize: fs.statSync(filePath).size,
+      copiedSize: copiedStats.size,
+      sizesMatch: fs.statSync(filePath).size === copiedStats.size,
+      exists: fs.existsSync(pptxFilePath)
+    });
 
     // Process PowerPoint file
     const processor = new PPTXProcessor(tempDir);
