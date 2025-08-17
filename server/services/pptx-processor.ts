@@ -32,42 +32,38 @@ export class PPTXProcessor {
     }
   }
 
-  async processPPTX(filePath: string, conversionId: string): Promise<void> {
+  async processPPTX(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
     console.log('🚀 Starting PowerPoint processing with iLovePDF API ONLY');
-    
-    this.updateProgress(conversionId, 'processing', 'Converting PowerPoint with iLovePDF API...');
     
     // Use ONLY iLovePDF API - no fallbacks allowed
     if (!process.env.ILOVEPDF_PUBLIC_KEY || !process.env.ILOVEPDF_SECRET_KEY) {
       const errorMsg = 'iLovePDF API credentials not configured. Please add ILOVEPDF_PUBLIC_KEY and ILOVEPDF_SECRET_KEY.';
-      this.updateProgress(conversionId, 'error', errorMsg);
+      console.error(errorMsg);
       throw new Error(errorMsg);
     }
 
     try {
-      await this.convertWithILovePDF(filePath, conversionId);
+      return await this.convertWithILovePDF(filePath, settings);
     } catch (error: any) {
       console.error('❌ iLovePDF API conversion failed:', error);
       const errorMessage = error?.message || 'Unknown API error';
       
       // Provide clear error messages based on the failure type
       if (errorMessage.includes('Authentication failed')) {
-        this.updateProgress(conversionId, 'error', 'API authentication failed. Please verify your iLovePDF credentials.');
+        throw new Error('API authentication failed. Please verify your iLovePDF credentials.');
       } else if (errorMessage.includes('FormData') || errorMessage.includes('upload')) {
-        this.updateProgress(conversionId, 'error', 'File upload error. Please try uploading again.');
+        throw new Error('File upload error. Please try uploading again.');
       } else if (errorMessage.includes('404') || errorMessage.includes('NotFound')) {
-        this.updateProgress(conversionId, 'error', 'iLovePDF service unavailable. Please try again later.');
+        throw new Error('iLovePDF service unavailable. Please try again later.');
       } else if (errorMessage.includes('credits') || errorMessage.includes('quota')) {
-        this.updateProgress(conversionId, 'error', 'iLovePDF quota exceeded. Please check your account status.');
+        throw new Error('iLovePDF quota exceeded. Please check your account status.');
       } else {
-        this.updateProgress(conversionId, 'error', `iLovePDF conversion failed: ${errorMessage}`);
+        throw new Error(`iLovePDF conversion failed: ${errorMessage}`);
       }
-      
-      throw new Error(`iLovePDF API conversion failed: ${errorMessage}`);
     }
   }
 
-  private async convertWithILovePDF(filePath: string, conversionId: string): Promise<void> {
+  private async convertWithILovePDF(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
     console.log('🚀 Converting PowerPoint using iLovePDF API...');
     
     try {
@@ -77,7 +73,7 @@ export class PPTXProcessor {
         fs.mkdirSync(outputDir, { recursive: true });
       }
 
-      this.updateProgress(conversionId, 'processing', 'Uploading file to iLovePDF...');
+      console.log('📤 Uploading file to iLovePDF...');
 
       // Convert PPTX to images using iLovePDF
       const imageFiles = await this.ilovePdfService.convertPowerPointToImages(filePath, outputDir);
@@ -86,7 +82,7 @@ export class PPTXProcessor {
         throw new Error('No images generated from PowerPoint file');
       }
 
-      this.updateProgress(conversionId, 'processing', `Processing ${imageFiles.length} slides...`);
+      console.log(`⚙️ Processing ${imageFiles.length} slides...`);
 
       // Create slide data from the generated images
       const slides: SlideData[] = [];
@@ -97,36 +93,44 @@ export class PPTXProcessor {
         
         // Get image dimensions for aspect ratio
         let aspectRatio = 16/9; // Default aspect ratio
+        let originalWidth = 1920;
+        let originalHeight = 1080;
+        
         try {
-          const sharp = require('sharp');
           const metadata = await sharp(imagePath).metadata();
           if (metadata.width && metadata.height) {
             aspectRatio = metadata.width / metadata.height;
+            originalWidth = metadata.width;
+            originalHeight = metadata.height;
           }
         } catch (error) {
           console.warn('Could not get image dimensions:', error);
         }
 
+        // Extract notes if requested
+        let notes: string | undefined;
+        if (settings.includeNotes) {
+          try {
+            notes = await this.extractNotesFromOriginal(filePath, slideNumber);
+          } catch (error) {
+            console.log(`Note extraction failed for slide ${slideNumber}, continuing...`);
+          }
+        }
+
         slides.push({
           slideNumber,
           imagePath,
+          notes,
           aspectRatio,
-          originalWidth: 1920, // Standard slide width
-          originalHeight: Math.round(1920 / aspectRatio)
+          originalWidth,
+          originalHeight
         });
         
-        console.log(`Created slide ${slideNumber} from ${path.basename(imagePath)}`);
+        console.log(`✅ Created slide ${slideNumber} from ${path.basename(imagePath)}`);
       }
 
-      // Store slides data and complete processing
-      this.storeSlideData(conversionId, slides);
-      this.updateProgress(conversionId, 'generating', 'Creating SCORM package...');
-      
-      // Generate SCORM package
-      await this.generateSCORMPackage(conversionId, slides);
-      
-      this.updateProgress(conversionId, 'completed', `Successfully converted ${slides.length} slides using iLovePDF API`);
-      console.log(`✅ Successfully converted ${slides.length} slides using iLovePDF API`);
+      console.log(`🎉 Successfully converted ${slides.length} slides using iLovePDF API`);
+      return slides;
 
     } catch (error) {
       console.error('Error in iLovePDF conversion:', error);
