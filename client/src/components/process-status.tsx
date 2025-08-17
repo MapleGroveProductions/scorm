@@ -15,7 +15,12 @@ interface ConversionData {
 
 interface ProcessStatusProps {
   selectedFile: File | null;
-  settings: any;
+  settings: {
+    imageQuality: 'high' | 'standard' | 'low';
+    includeNotes: boolean;
+    autoAdvance: 'manual' | '5sec' | '10sec' | '15sec' | '30sec';
+    mobileOptimization: 'standard' | 'tablet' | 'phone';
+  };
   conversionId: string | null;
   onConversionStart: (id: string) => void;
   "data-testid"?: string;
@@ -33,9 +38,9 @@ export function ProcessStatus({
   // Poll conversion status when we have a conversionId
   const { data: conversion } = useQuery<ConversionData>({
     queryKey: ['/api/conversion', conversionId],
-    refetchInterval: (data) => {
+    refetchInterval: (query) => {
       // Stop polling when conversion is complete or failed
-      return data?.status === 'completed' || data?.status === 'error' ? false : 2000;
+      return query?.state?.data?.status === 'completed' || query?.state?.data?.status === 'error' ? false : 2000;
     },
     enabled: !!conversionId
   });
@@ -118,7 +123,12 @@ export function ProcessStatus({
     };
   });
 
-  const getStepIcon = (step: any) => {
+  const getStepIcon = (step: {
+    icon: React.ComponentType<{ className?: string }>;
+    status: string;
+    title: string;
+    description: string;
+  }) => {
     const IconComponent = step.icon;
     const baseClasses = "w-4 h-4";
     

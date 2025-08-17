@@ -9,12 +9,17 @@ interface ConversionSettingsProps {
     autoAdvance: "manual" | "5sec" | "10sec" | "15sec" | "30sec";
     mobileOptimization: "standard" | "tablet" | "phone";
   };
-  onSettingsChange: (settings: any) => void;
+  onSettingsChange: (settings: {
+    imageQuality: "high" | "standard";
+    includeNotes: boolean;
+    autoAdvance: "manual" | "5sec" | "10sec" | "15sec" | "30sec";
+    mobileOptimization: "standard" | "tablet" | "phone";
+  }) => void;
   "data-testid"?: string;
 }
 
 export function ConversionSettings({ settings, onSettingsChange, "data-testid": testId }: ConversionSettingsProps) {
-  const updateSetting = (key: string, value: any) => {
+  const updateSetting = <K extends keyof typeof settings>(key: K, value: typeof settings[K]) => {
     onSettingsChange({
       ...settings,
       [key]: value
@@ -38,7 +43,7 @@ export function ConversionSettings({ settings, onSettingsChange, "data-testid": 
           </div>
           <Select 
             value={settings.imageQuality} 
-            onValueChange={(value) => updateSetting('imageQuality', value)}
+            onValueChange={(value: "high" | "standard") => updateSetting('imageQuality', value)}
             data-testid="select-image-quality"
           >
             <SelectTrigger className="w-44">
