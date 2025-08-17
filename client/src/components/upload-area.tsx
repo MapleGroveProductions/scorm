@@ -93,7 +93,7 @@ export function UploadArea({ selectedFile, onFileSelect, disabled = false, hasCo
 
       {!selectedFile ? (
         <div 
-          className="upload-area border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer transition-colors"
+          className="upload-area group border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer transition-all duration-300 ease-in-out hover:bg-[#2c5aa0] hover:border-white hover:scale-[1.02]"
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
           onDragEnter={(e) => e.preventDefault()}
@@ -101,14 +101,14 @@ export function UploadArea({ selectedFile, onFileSelect, disabled = false, hasCo
           data-testid="file-drop-zone"
         >
           <div className="space-y-4">
-            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto">
-              <Upload className="w-8 h-8 text-gray-400" />
+            <div className="upload-icon w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto transition-all duration-300 group-hover:bg-white group-hover:scale-110">
+              <Upload className="w-8 h-8 text-gray-400 group-hover:text-[#2c5aa0]" />
             </div>
             <div>
-              <p className="text-lg font-medium text-gray-900">Drop your PowerPoint file here</p>
-              <p className="text-sm text-gray-600 mt-1">or click to browse (.pptx files only, max 50MB)</p>
+              <p className="upload-text text-lg font-medium text-gray-900 group-hover:text-white group-hover:font-medium">Drop your PowerPoint file here</p>
+              <p className="upload-subtext text-sm text-gray-600 mt-1 group-hover:text-white group-hover:opacity-80">or click to browse (.pptx files only, max 50MB)</p>
             </div>
-            <Button className="inline-flex items-center px-4 py-2" data-testid="button-choose-file">
+            <Button className="choose-file-btn inline-flex items-center px-4 py-2 group-hover:bg-white group-hover:text-[#2c5aa0] group-hover:border-2 group-hover:border-white group-hover:font-semibold group-hover:translate-y-[-1px] group-hover:shadow-[0_4px_12px_rgba(255,255,255,0.3)]" data-testid="button-choose-file">
               <Upload className="w-4 h-4 mr-2" />
               Choose File
             </Button>
