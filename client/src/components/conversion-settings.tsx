@@ -27,21 +27,20 @@ export function ConversionSettings({ settings, onSettingsChange, "data-testid": 
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <Label className="text-sm font-medium text-gray-900">Image Quality</Label>
-            <p className="text-xs text-gray-600">Higher quality increases file size</p>
+            <Label className="text-sm font-medium text-gray-900">Slide Quality</Label>
+            <p className="text-xs text-gray-600">Controls slide image resolution and file size</p>
           </div>
           <Select 
             value={settings.imageQuality} 
             onValueChange={(value) => updateSetting('imageQuality', value)}
             data-testid="select-image-quality"
           >
-            <SelectTrigger className="w-40">
+            <SelectTrigger className="w-44">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="high">High (PNG)</SelectItem>
-              <SelectItem value="medium">Medium (JPG 90%)</SelectItem>
-              <SelectItem value="low">Low (JPG 70%)</SelectItem>
+              <SelectItem value="high">High Quality (300 DPI)</SelectItem>
+              <SelectItem value="medium">Standard Quality (200 DPI)</SelectItem>
             </SelectContent>
           </Select>
         </div>

@@ -9,7 +9,7 @@ export default function Converter() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [conversionId, setConversionId] = useState<string | null>(null);
   const [settings, setSettings] = useState({
-    imageQuality: "medium" as "high" | "medium" | "low",
+    imageQuality: "high" as "high" | "medium" | "low", // Default to high for best experience
     includeNotes: true,
     autoAdvance: false,
   });

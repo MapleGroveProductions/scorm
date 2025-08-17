@@ -23,8 +23,8 @@ export function DownloadSection({ conversionId, "data-testid": testId }: Downloa
   };
 
   const handlePreview = () => {
-    // TODO: Implement preview functionality
-    console.log('Preview functionality not implemented yet');
+    // Open the SCORM package in a new window/tab for preview
+    window.open(`/api/preview/${conversionId}`, '_blank');
   };
 
   if (isLoading) {
