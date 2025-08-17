@@ -44,6 +44,7 @@ Preferred communication style: Simple, everyday language.
 ### Processing Pipeline
 - **Upload Pipeline**: File validation → Temporary storage → Database record creation
 - **Conversion Pipeline**: PPTX extraction → Slide processing → Image generation → SCORM packaging
+- **Slide Extraction**: Multi-layered approach using embedded images, XML parsing, and SVG rendering
 - **Progress Tracking**: Real-time status updates through polling mechanism
 - **Error Handling**: Comprehensive error capture and user feedback
 
@@ -55,7 +56,8 @@ Preferred communication style: Simple, everyday language.
 
 ### File Processing Libraries
 - **JSZip**: PowerPoint file extraction and SCORM package creation
-- **Sharp**: High-performance image processing for slide conversion
+- **Sharp**: High-performance image processing for slide conversion and SVG rendering
+- **xml2js**: PowerPoint XML parsing for content extraction
 - **Archiver**: Creation of final SCORM zip packages
 - **Multer**: Multipart form data handling for file uploads
 
