@@ -7,6 +7,7 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import * as yauzl from 'yauzl';
 import { ConversionSettings } from '@shared/schema';
+import { VisualRecreationEngine, RecreatedSlide } from './visual-recreation-engine';
 
 const execAsync = promisify(exec);
 
@@ -17,13 +18,17 @@ export interface SlideData {
   aspectRatio?: number;
   originalWidth?: number;
   originalHeight?: number;
+  visualRecreation?: RecreatedSlide;
+  htmlContent?: string;
 }
 
 export class PPTXProcessor {
   private workDir: string;
+  private visualEngine: VisualRecreationEngine;
 
   constructor(workDir: string = './temp') {
     this.workDir = workDir;
+    this.visualEngine = new VisualRecreationEngine(workDir);
     if (!fs.existsSync(workDir)) {
       fs.mkdirSync(workDir, { recursive: true });
     }
@@ -86,13 +91,27 @@ export class PPTXProcessor {
             notes = slideData.notes;
           }
 
+          // Create visual recreation for interactive training
+          const visualRecreation = await this.visualEngine.recreateSlideVisually(
+            slideData,
+            slideImagePath,
+            slideNumber,
+            pptxStructure.dimensions,
+            settings
+          );
+
+          // Generate HTML content for the slide
+          const htmlContent = await this.visualEngine.generateHTMLSlide(visualRecreation);
+
           slides.push({
             slideNumber,
             imagePath: slideImagePath,
             notes,
             aspectRatio: pptxStructure.dimensions.aspectRatio,
             originalWidth: pptxStructure.dimensions.width,
-            originalHeight: pptxStructure.dimensions.height
+            originalHeight: pptxStructure.dimensions.height,
+            visualRecreation,
+            htmlContent
           });
         }
       }

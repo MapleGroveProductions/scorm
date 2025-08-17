@@ -1,0 +1,96 @@
+# PowerPoint to SCORM Visual Training Converter
+
+## CRITICAL REQUIREMENT: VISUAL RECREATION, NOT TEXT EXTRACTION
+
+You must build a web application that converts PowerPoint slides into VISUALLY IDENTICAL training modules with proper graphics, colors, layouts, and interactive elements.
+
+## CORE FUNCTIONALITY
+
+### 1. SLIDE PROCESSING (VISUAL FOCUS)
+- Accept PowerPoint (.pptx) file uploads
+- Convert slides to high-quality images (PNG/JPG) using one of these methods:
+  - Method 1: PowerPoint native export to PNG
+  - Method 2: PPTX → PDF → JPG conversion
+  - Method 3: iLovePDF API integration (backup)
+- Extract slide images that preserve ALL visual elements:
+  - Colors, fonts, graphics
+  - Charts, diagrams, icons
+  - Layouts, positioning
+  - Background designs
+
+### 2. VISUAL SLIDE RECREATION
+- Create HTML/CSS versions that match the original slide design EXACTLY
+- Use CSS to recreate:
+  - Background colors/gradients
+  - Text styling and positioning
+  - Visual elements like circles, arrows, process flows
+  - Color schemes and branding
+- Generate interactive web versions that look identical to original slides
+
+### 3. TRAINING ENHANCEMENT
+- Add interactive elements to each slide:
+  - Navigation buttons (Next/Previous)
+  - Progress indicators
+  - Click-to-reveal content
+  - Hover effects on key elements
+- Generate quiz questions based on slide content
+- Create knowledge checks between sections
+
+### 4. SCORM PACKAGING
+- Package the visual training modules into SCORM 1.2 compatible format
+- Include proper manifest files (imsmanifest.xml)
+- Add tracking for completion, time spent, quiz scores
+- Ensure LMS compatibility
+
+## TECHNICAL REQUIREMENTS
+
+### File Structure:
+```
+/
+├── index.html (upload interface)
+├── process.py (slide processing)
+├── static/
+│   ├── css/training.css
+│   ├── js/scorm.js
+│   └── uploads/
+├── templates/
+│   ├── slide_template.html
+│   └── training_module.html
+└── scorm_output/
+    ├── imsmanifest.xml
+    ├── slides/
+    └── assets/
+```
+
+### Key Libraries:
+- python-pptx (PowerPoint processing)
+- Pillow (image processing)
+- Flask (web framework)
+- JSZip (SCORM packaging)
+
+## EXAMPLE OUTPUT
+
+When user uploads a PowerPoint with a slide showing:
+- Blue background with white text
+- 4 numbered circles connected by lines
+- Process flow: Recording → Editing → Review → Approval
+
+The output must be:
+- Visually identical HTML/CSS recreation
+- Interactive navigation
+- Proper SCORM packaging
+- NOT just plain text paragraphs
+
+## SUCCESS CRITERIA
+
+1. ✅ Visual fidelity: Output looks identical to original slides
+2. ✅ Interactive elements: Navigation, progress tracking
+3. ✅ SCORM compatibility: Works in any LMS
+4. ✅ Multiple file support: Handles various PowerPoint formats
+5. ✅ Responsive design: Works on desktop and mobile
+
+## CRITICAL: FOCUS ON VISUAL RECREATION
+
+The previous attempts failed because they only extracted text. This application must recreate the VISUAL DESIGN of slides, not just the text content. Every color, shape, layout, and graphic element must be preserved and recreated in the web-based training module.
+
+Build a complete working application with file upload, visual processing, and SCORM export functionality.
