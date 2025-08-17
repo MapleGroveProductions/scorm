@@ -81,7 +81,7 @@ export default function Converter() {
         )}
 
         {/* Bottom Information Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 mb-8">
           
           {/* LMS Compatibility Info */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
@@ -195,7 +195,7 @@ export default function Converter() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 py-6 mt-16">
+      <footer className="bg-white border-t border-gray-200 py-6 mt-8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-sm text-gray-600">
             Powered by iLovePDF API • SCORM 1.2 Compliant • Universal LMS Compatibility
