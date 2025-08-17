@@ -147,40 +147,40 @@ export default function Converter() {
         </div>
 
         {/* Technical Specifications */}
-        <div className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Technical Specifications</h3>
+        <div className="technical-specs py-16 px-8 bg-gray-50 rounded-xl my-16">
+          <h3 className="text-xl font-bold text-gray-900 mb-8 text-center">Technical Specifications</h3>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                <Code className="w-6 h-6 text-blue-600" />
+          <div className="specs-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 xl:gap-12 max-w-6xl mx-auto">
+            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
+              <div className="spec-icon scorm-icon w-16 h-16 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-5">
+                <Code className="w-7 h-7 text-blue-600" />
               </div>
-              <h4 className="font-medium text-gray-900 mb-1">SCORM 1.2</h4>
-              <p className="text-sm text-gray-600">Most widely supported SCORM version across all LMS platforms</p>
+              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">SCORM 1.2</h4>
+              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Most widely supported SCORM version across all LMS platforms</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                <Smartphone className="w-6 h-6 text-green-600" />
+            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
+              <div className="spec-icon html5-icon w-16 h-16 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-5">
+                <Smartphone className="w-7 h-7 text-green-600" />
               </div>
-              <h4 className="font-medium text-gray-900 mb-1">HTML5 Player</h4>
-              <p className="text-sm text-gray-600">Responsive design works on desktop, tablet, and mobile devices</p>
+              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">HTML5 Player</h4>
+              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Responsive design works on desktop, tablet, and mobile devices</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                <Globe className="w-6 h-6 text-purple-600" />
+            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
+              <div className="spec-icon browser-icon w-16 h-16 bg-purple-50 rounded-xl flex items-center justify-center mx-auto mb-5">
+                <Globe className="w-7 h-7 text-purple-600" />
               </div>
-              <h4 className="font-medium text-gray-900 mb-1">Cross-Browser</h4>
-              <p className="text-sm text-gray-600">Compatible with Chrome, Firefox, Safari, Edge, and Internet Explorer 11+</p>
+              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">Cross-Browser</h4>
+              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Compatible with Chrome, Firefox, Safari, Edge, and Internet Explorer 11+</p>
             </div>
             
-            <div className="text-center">
-              <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                <TrendingUp className="w-6 h-6 text-orange-600" />
+            <div className="spec-item text-center p-8 bg-white border border-gray-200 rounded-2xl transition-all duration-300 hover:transform hover:translate-y-[-5px] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)]">
+              <div className="spec-icon tracking-icon w-16 h-16 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-5">
+                <TrendingUp className="w-7 h-7 text-orange-600" />
               </div>
-              <h4 className="font-medium text-gray-900 mb-1">Progress Tracking</h4>
-              <p className="text-sm text-gray-600">Automatic completion detection and progress reporting to LMS</p>
+              <h4 className="spec-title text-xl font-bold text-gray-900 mb-4">Progress Tracking</h4>
+              <p className="spec-description text-base text-gray-600 leading-relaxed max-w-64 mx-auto">Automatic completion detection and progress reporting to LMS</p>
             </div>
           </div>
         </div>
