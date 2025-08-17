@@ -4,7 +4,7 @@ import { ConversionSettings } from "@/components/conversion-settings";
 import { ProcessStatus } from "@/components/process-status";
 
 import { CompletionMessage } from "@/components/completion-message";
-import { ArrowLeftRight, Shield, Info, Code, Smartphone, Globe, TrendingUp } from "lucide-react";
+import { ArrowLeftRight, Shield, Info, Code, Smartphone, Globe, TrendingUp, GraduationCap } from "lucide-react";
 
 export default function Converter() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -178,6 +178,20 @@ export default function Converter() {
                   <TrendingUp className="w-4 h-4 text-orange-600" />
                 </div>
                 <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">Progress Tracking</span>
+              </div>
+              
+              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
+                <div className="spec-icon w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center">
+                  <GraduationCap className="w-4 h-4 text-indigo-600" />
+                </div>
+                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">LMS Compatible</span>
+              </div>
+              
+              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
+                <div className="spec-icon w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center">
+                  <Shield className="w-4 h-4 text-emerald-600" />
+                </div>
+                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">Accessibility Ready</span>
               </div>
             </div>
           </div>
