@@ -39,16 +39,12 @@
         }
         
         .slide-container {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-            padding: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex: 1;
             width: 100%;
-            max-height: 65vh;
+            max-height: 75vh;
         }
         
         .slide-image {
@@ -56,8 +52,7 @@
             max-height: 100%;
             width: auto;
             height: auto;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
             transition: opacity 0.3s ease;
             object-fit: contain;
         }
@@ -121,11 +116,36 @@
         
         .progress-info {
             display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .progress-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            flex: 1;
+        }
+        
+        .progress-center {
+            display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
-            width: 100%;
+            gap: 5px;
+            flex: 2;
             max-width: 300px;
+        }
+        
+        .progress-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex: 1;
         }
         
         .slide-counter {
@@ -239,8 +259,21 @@
             }
             
             .slide-container {
-                padding: 15px;
-                max-height: 55vh;
+                max-height: 60vh;
+            }
+            
+            .progress-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .progress-left,
+            .progress-center,
+            .progress-right {
+                flex: none;
+                width: 100%;
+                align-items: center;
+                justify-content: center;
             }
         }
         
@@ -251,7 +284,7 @@
             }
             
             .slide-container {
-                padding: 15px;
+                max-height: 55vh;
             }
         }
     </style>
@@ -261,15 +294,21 @@
         <!-- Progress Section (Top) -->
         <div class="progress-section">
             <div class="progress-info">
-                <div id="slideCounter" class="slide-counter">Slide 1 of {{TOTAL_SLIDES}}</div>
-                <div class="progress-container">
-                    <div class="progress-bar">
-                        <div id="progressFill" class="progress-fill" style="width: {{INITIAL_PROGRESS}}%"></div>
-                    </div>
-                    <div id="progressText" class="progress-text">{{INITIAL_PROGRESS}}% Complete</div>
+                <div class="progress-left">
+                    <div id="slideCounter" class="slide-counter">Slide 1 of {{TOTAL_SLIDES}}</div>
                 </div>
-                <div id="completionBadge" class="completion-badge" style="display: none;">
-                    ✓ Course Complete
+                <div class="progress-center">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill" style="width: {{INITIAL_PROGRESS}}%"></div>
+                        </div>
+                        <div id="progressText" class="progress-text">{{INITIAL_PROGRESS}}% Complete</div>
+                    </div>
+                </div>
+                <div class="progress-right">
+                    <div id="completionBadge" class="completion-badge" style="display: none;">
+                        ✓ Course Complete
+                    </div>
                 </div>
             </div>
         </div>
