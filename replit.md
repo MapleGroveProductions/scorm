@@ -44,7 +44,11 @@ Preferred communication style: Simple, everyday language.
 ### Processing Pipeline
 - **Upload Pipeline**: File validation → Temporary storage → Database record creation
 - **Conversion Pipeline**: PPTX extraction → Slide processing → Image generation → SCORM packaging
-- **Slide Extraction**: Multi-layered approach using embedded images, XML parsing, and SVG rendering
+- **Slide Extraction**: Production-grade multi-method approach:
+  1. LibreOffice + PDF conversion (highest quality, preserves all elements)
+  2. Puppeteer web rendering (HTML-based rendering with screenshots)
+  3. Enhanced ZIP extraction with composite layering
+- **Aspect Ratio Preservation**: Extracts original dimensions and maintains proper proportions
 - **Progress Tracking**: Real-time status updates through polling mechanism
 - **Error Handling**: Comprehensive error capture and user feedback
 
@@ -55,9 +59,12 @@ Preferred communication style: Simple, everyday language.
 - **Connection**: @neondatabase/serverless for edge-compatible database connections
 
 ### File Processing Libraries
+- **LibreOffice**: Production-grade PowerPoint to PDF conversion preserving all elements
+- **Poppler (pdftoppm)**: High-quality PDF to image conversion at custom DPI
+- **Puppeteer**: Browser-based slide rendering and screenshot capture
 - **JSZip**: PowerPoint file extraction and SCORM package creation
-- **Sharp**: High-performance image processing for slide conversion and SVG rendering
-- **xml2js**: PowerPoint XML parsing for content extraction
+- **Sharp**: High-performance image processing, composite layering, and SVG rendering
+- **xml2js**: PowerPoint XML parsing for content extraction and positioning
 - **Archiver**: Creation of final SCORM zip packages
 - **Multer**: Multipart form data handling for file uploads
 
