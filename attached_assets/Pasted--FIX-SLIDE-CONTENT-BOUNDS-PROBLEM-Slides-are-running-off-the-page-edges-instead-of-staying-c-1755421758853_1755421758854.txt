@@ -1,0 +1,118 @@
+# FIX SLIDE CONTENT BOUNDS
+
+## PROBLEM
+Slides are running off the page edges instead of staying contained within the player area.
+
+## SOLUTION: Proper Container Constraints
+
+### Slide Content Container
+```css
+.slide-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #f8f9fa;
+  overflow: hidden; /* Prevent overflow */
+  min-height: 0; /* Allow flex shrinking */
+}
+
+.slide-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1200px; /* Maximum slide width */
+  max-height: 800px; /* Maximum slide height */
+}
+
+.slide-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain; /* Maintain aspect ratio */
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  background: white;
+  padding: 10px; /* Small padding around slide */
+}
+```
+
+### Course Container Layout
+```css
+.course-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw; /* Don't exceed viewport width */
+  margin: 0;
+  overflow: hidden; /* Prevent page-level overflow */
+}
+
+.top-progress {
+  flex-shrink: 0; /* Don't shrink */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.nav-buttons {
+  flex-shrink: 0; /* Don't shrink */
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px 30px;
+  background: white;
+  border-top: 1px solid #e9ecef;
+}
+```
+
+### Responsive Adjustments
+```css
+@media (max-width: 768px) {
+  .slide-content {
+    padding: 15px;
+  }
+  
+  .slide-wrapper {
+    max-width: 100%;
+    max-height: 100%;
+  }
+  
+  .slide-image {
+    border-radius: 6px;
+    padding: 8px;
+  }
+  
+  .top-progress,
+  .nav-buttons {
+    padding: 15px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide-content {
+    padding: 10px;
+  }
+  
+  .slide-image {
+    padding: 5px;
+  }
+}
+```
+
+## BENEFITS
+- ✅ **Slides stay contained** within the player boundaries
+- ✅ **Proper aspect ratio** maintained with object-fit: contain
+- ✅ **Responsive design** adapts to any screen size
+- ✅ **No overflow** issues on any device
+- ✅ **Clean visual boundaries** with subtle padding/shadows
+
+## GOAL
+Slides perfectly contained within the course player boundaries while maintaining readability and professional appearance.
