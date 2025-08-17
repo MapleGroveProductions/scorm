@@ -4,7 +4,7 @@ import { Switch } from "@/components/ui/switch";
 
 interface ConversionSettingsProps {
   settings: {
-    imageQuality: "high" | "medium" | "low";
+    imageQuality: "high" | "standard";
     includeNotes: boolean;
     autoAdvance: boolean;
   };
@@ -40,7 +40,7 @@ export function ConversionSettings({ settings, onSettingsChange, "data-testid": 
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="high">High Quality (300 DPI)</SelectItem>
-              <SelectItem value="medium">Standard Quality (200 DPI)</SelectItem>
+              <SelectItem value="standard">Standard Quality (200 DPI)</SelectItem>
             </SelectContent>
           </Select>
         </div>

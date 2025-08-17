@@ -10,7 +10,7 @@ export default function Converter() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [conversionId, setConversionId] = useState<string | null>(null);
   const [settings, setSettings] = useState({
-    imageQuality: "high" as "high" | "medium" | "low", // Default to high for best experience
+    imageQuality: "high" as "high" | "standard",
     includeNotes: true,
     autoAdvance: false,
   });
@@ -19,7 +19,7 @@ export default function Converter() {
     <div className="min-h-screen bg-gray-50 font-sans">
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
@@ -41,26 +41,52 @@ export default function Converter() {
       {/* Sticky Progress Banner - Shows during conversion */}
       {conversionId && <ProgressBanner conversionId={conversionId} selectedFile={selectedFile} />}
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column - Upload and Settings */}
-          <div className="lg:col-span-2 space-y-6">
-            <UploadArea 
-              selectedFile={selectedFile} 
-              onFileSelect={setSelectedFile}
-              data-testid="upload-area"
-            />
+      {/* Main Content - Single Column Flow */}
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        {/* Step 1: Upload PowerPoint File */}
+        <div className="mb-8">
+          <div className="flex items-center mb-4">
+            <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
+              1
+            </div>
+            <h2 className="text-xl font-semibold text-gray-900">Upload PowerPoint File</h2>
+          </div>
+          <UploadArea 
+            selectedFile={selectedFile} 
+            onFileSelect={setSelectedFile}
+            data-testid="upload-area"
+          />
+        </div>
+
+        {/* Step 2: Conversion Settings */}
+        {selectedFile && (
+          <div className="mb-8">
+            <div className="flex items-center mb-4">
+              <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
+                2
+              </div>
+              <h2 className="text-xl font-semibold text-gray-900">Conversion Settings</h2>
+            </div>
             <ConversionSettings 
               settings={settings} 
               onSettingsChange={setSettings}
               data-testid="conversion-settings"
             />
           </div>
+        )}
 
-          {/* Right Column - Status and Compatibility */}
-          <div className="space-y-6">
-            {/* Always show process status when not converting */}
+        {/* Step 3: Process Status / Start Conversion */}
+        {selectedFile && (
+          <div className="mb-8">
+            <div className="flex items-center mb-4">
+              <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
+                3
+              </div>
+              <h2 className="text-xl font-semibold text-gray-900">
+                {conversionId ? 'Conversion Progress' : 'Start Conversion'}
+              </h2>
+            </div>
             {!conversionId && (
               <ProcessStatus 
                 selectedFile={selectedFile}
@@ -70,70 +96,75 @@ export default function Converter() {
                 data-testid="process-status"
               />
             )}
+          </div>
+        )}
 
-            {/* LMS Compatibility */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center space-x-2 mb-4">
-                <Shield className="w-5 h-5 text-secondary" />
-                <h3 className="text-lg font-semibold text-gray-900">LMS Compatibility</h3>
-              </div>
-              
-              <div className="space-y-3">
-                {['Moodle', 'Blackboard', 'Canvas', 'Cornerstone', 'SAP SuccessFactors'].map((platform) => (
-                  <div key={platform} className="flex items-center justify-between">
-                    <span className="text-sm text-gray-700">{platform}</span>
-                    <div className="w-4 h-4 text-secondary">✓</div>
-                  </div>
-                ))}
-              </div>
+        {/* Step 4: Completion Message - Shows in main content area when done */}
+        {conversionId && <CompletionMessage conversionId={conversionId} selectedFile={selectedFile} />}
 
-              <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-200">
-                <div className="flex items-center space-x-2">
-                  <Info className="w-4 h-4 text-secondary" />
-                  <p className="text-xs text-green-800">SCORM 1.2 ensures universal compatibility across all major LMS platforms</p>
+        {/* Bottom Information Row */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+          
+          {/* LMS Compatibility Info */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="flex items-center space-x-2 mb-4">
+              <Shield className="w-5 h-5 text-secondary" />
+              <h3 className="text-lg font-semibold text-gray-900">LMS Compatibility</h3>
+            </div>
+            
+            <div className="space-y-3">
+              {['Moodle', 'Blackboard', 'Canvas', 'Cornerstone', 'SAP SuccessFactors'].map((platform) => (
+                <div key={platform} className="flex items-center justify-between">
+                  <span className="text-sm text-gray-700">{platform}</span>
+                  <div className="w-4 h-4 text-secondary">✓</div>
                 </div>
-              </div>
+              ))}
             </div>
 
-            {/* Package Preview */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Package Preview</h3>
-              
-              <div className="space-y-2 text-sm text-gray-600">
-                <div className="flex items-center space-x-2">
-                  <div className="w-4 h-4 text-warning">📁</div>
-                  <span>scorm_package.zip</span>
-                </div>
-                <div className="flex items-center space-x-2 ml-6">
-                  <div className="w-4 h-4 text-blue-500">📄</div>
-                  <span>imsmanifest.xml</span>
-                </div>
-                <div className="flex items-center space-x-2 ml-6">
-                  <div className="w-4 h-4 text-orange-500">📄</div>
-                  <span>index.html</span>
-                </div>
-                <div className="flex items-center space-x-2 ml-6">
-                  <div className="w-4 h-4 text-warning">📁</div>
-                  <span>slides/</span>
-                </div>
-                <div className="flex items-center space-x-2 ml-12">
-                  <div className="w-4 h-4 text-green-500">🖼️</div>
-                  <span>slide_001.png</span>
-                </div>
-                <div className="flex items-center space-x-2 ml-12">
-                  <div className="w-4 h-4 text-green-500">🖼️</div>
-                  <span>slide_002.png</span>
-                </div>
-                <div className="flex items-center space-x-2 ml-12">
-                  <div className="w-4 h-4 text-gray-400">⋯</div>
-                  <span>...</span>
-                </div>
+            <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-200">
+              <div className="flex items-center space-x-2">
+                <Info className="w-4 h-4 text-secondary" />
+                <p className="text-xs text-green-800">SCORM 1.2 ensures universal compatibility across all major LMS platforms</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Package Preview Info */}
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Package Preview</h3>
+            
+            <div className="space-y-2 text-sm text-gray-600">
+              <div className="flex items-center space-x-2">
+                <div className="w-4 h-4 text-warning">📁</div>
+                <span>scorm_package.zip</span>
+              </div>
+              <div className="flex items-center space-x-2 ml-6">
+                <div className="w-4 h-4 text-blue-500">📄</div>
+                <span>imsmanifest.xml</span>
+              </div>
+              <div className="flex items-center space-x-2 ml-6">
+                <div className="w-4 h-4 text-orange-500">📄</div>
+                <span>index.html</span>
+              </div>
+              <div className="flex items-center space-x-2 ml-6">
+                <div className="w-4 h-4 text-warning">📁</div>
+                <span>slides/</span>
+              </div>
+              <div className="flex items-center space-x-2 ml-12">
+                <div className="w-4 h-4 text-green-500">🖼️</div>
+                <span>slide_001.png</span>
+              </div>
+              <div className="flex items-center space-x-2 ml-12">
+                <div className="w-4 h-4 text-green-500">🖼️</div>
+                <span>slide_002.png</span>
+              </div>
+              <div className="flex items-center space-x-2 ml-12">
+                <div className="w-4 h-4 text-gray-400">⋯</div>
+                <span>...</span>
               </div>
             </div>
           </div>
         </div>
-
-
 
         {/* Technical Specifications */}
         <div className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
@@ -173,24 +204,14 @@ export default function Converter() {
             </div>
           </div>
         </div>
-
-        {/* Completion Message - Shows in main content area when done */}
-        {conversionId && <CompletionMessage conversionId={conversionId} selectedFile={selectedFile} />}
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-sm text-gray-600">
-              <p>Powered by Node.js • SCORM Cloud Validated • Enterprise Ready</p>
-            </div>
-            <div className="flex items-center space-x-6 text-sm text-gray-600">
-              <a href="#" className="hover:text-primary transition-colors">API Documentation</a>
-              <a href="#" className="hover:text-primary transition-colors">LMS Upload Guide</a>
-              <a href="#" className="hover:text-primary transition-colors">Support</a>
-            </div>
-          </div>
+      <footer className="bg-white border-t border-gray-200 py-6 mt-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-sm text-gray-600">
+            Powered by iLovePDF API • SCORM 1.2 Compliant • Universal LMS Compatibility
+          </p>
         </div>
       </footer>
     </div>
