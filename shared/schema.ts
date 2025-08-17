@@ -24,7 +24,7 @@ export const insertConversionSchema = createInsertSchema(conversions).pick({
 });
 
 export const conversionSettingsSchema = z.object({
-  imageQuality: z.enum(["high", "medium", "low"]).default("medium"),
+  imageQuality: z.enum(["high", "standard", "low"]).default("standard"),
   includeNotes: z.boolean().default(true),
   autoAdvance: z.enum(["manual", "5sec", "10sec", "15sec", "30sec"]).default("manual"),
   mobileOptimization: z.enum(["standard", "tablet", "phone"]).default("standard"),
