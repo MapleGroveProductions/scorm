@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, Download, Eye, Package } from "lucide-react";
+import { CheckCircle, Download, Package } from "lucide-react";
 
 interface ConversionData {
   status: 'processing' | 'completed' | 'error';
@@ -12,13 +12,19 @@ interface ConversionData {
 interface CompletionMessageProps {
   conversionId: string;
   selectedFile: File | null;
+  onConversionComplete?: () => void;
 }
 
-export function CompletionMessage({ conversionId, selectedFile }: CompletionMessageProps) {
+export function CompletionMessage({ conversionId, selectedFile, onConversionComplete }: CompletionMessageProps) {
   const { data: conversion } = useQuery<ConversionData>({
     queryKey: ['/api/conversion', conversionId],
     refetchInterval: false, // No need to poll for completed conversions
-    enabled: !!conversionId
+    enabled: !!conversionId,
+    onSuccess: (data) => {
+      if (data?.status === 'completed' && onConversionComplete) {
+        onConversionComplete();
+      }
+    }
   });
 
   // Only show completion message when conversion is actually completed
@@ -93,14 +99,12 @@ export function CompletionMessage({ conversionId, selectedFile }: CompletionMess
             </Button>
             
             <Button 
-              variant="outline"
-              onClick={handlePreview}
-              size="lg" 
-              className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 text-base"
-              data-testid="button-preview-course"
+              onClick={() => window.location.reload()}
+              size="lg"
+              className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold"
+              data-testid="button-convert-another"
             >
-              <Eye className="w-5 h-5 mr-2" />
-              Preview Course
+              Convert Another Course
             </Button>
           </div>
         </div>

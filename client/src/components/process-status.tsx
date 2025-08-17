@@ -154,7 +154,12 @@ export function ProcessStatus({
           <div className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">
             3
           </div>
-          <h3 className="text-lg font-semibold text-gray-900">Start Conversion</h3>
+          <div>
+            <h3 className="text-lg font-semibold text-gray-900">Start Conversion</h3>
+            {conversion && (
+              <p className="text-sm text-gray-600">Progress Status</p>
+            )}
+          </div>
         </div>
         {conversion && (
           <span className="text-sm text-gray-600 font-medium">

@@ -2,13 +2,14 @@ import { useState } from "react";
 import { UploadArea } from "@/components/upload-area";
 import { ConversionSettings } from "@/components/conversion-settings";
 import { ProcessStatus } from "@/components/process-status";
-import { ProgressBanner } from "@/components/progress-banner";
+
 import { CompletionMessage } from "@/components/completion-message";
 import { ArrowLeftRight, Shield, Info, Code, Smartphone, Globe, TrendingUp } from "lucide-react";
 
 export default function Converter() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [conversionId, setConversionId] = useState<string | null>(null);
+  const [hasCompletedConversion, setHasCompletedConversion] = useState<boolean>(false);
   const [settings, setSettings] = useState({
     imageQuality: "high" as "high" | "standard",
     includeNotes: true,
@@ -38,8 +39,7 @@ export default function Converter() {
         </div>
       </header>
 
-      {/* Sticky Progress Banner - Shows during conversion */}
-      {conversionId && <ProgressBanner conversionId={conversionId} selectedFile={selectedFile} />}
+
 
       {/* Main Content - Single Column Flow */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -49,6 +49,8 @@ export default function Converter() {
           <UploadArea 
             selectedFile={selectedFile} 
             onFileSelect={setSelectedFile}
+            disabled={hasCompletedConversion}
+            hasCompletedConversion={hasCompletedConversion}
             data-testid="upload-area"
           />
         </div>
@@ -65,7 +67,7 @@ export default function Converter() {
         )}
 
         {/* Step 3: Process Status / Start Conversion */}
-        {selectedFile && !conversionId && (
+        {selectedFile && (
           <div className="mb-8">
             <ProcessStatus 
               selectedFile={selectedFile}
@@ -78,7 +80,13 @@ export default function Converter() {
         )}
 
         {/* Step 4: Completion Message - Shows in main content area when done */}
-        {conversionId && <CompletionMessage conversionId={conversionId} selectedFile={selectedFile} />}
+        {conversionId && (
+          <CompletionMessage 
+            conversionId={conversionId} 
+            selectedFile={selectedFile}
+            onConversionComplete={() => setHasCompletedConversion(true)}
+          />
+        )}
 
         {/* Bottom Information Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">

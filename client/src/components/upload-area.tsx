@@ -6,13 +6,24 @@ import { useToast } from "@/hooks/use-toast";
 interface UploadAreaProps {
   selectedFile: File | null;
   onFileSelect: (file: File | null) => void;
+  disabled?: boolean;
+  hasCompletedConversion?: boolean;
   "data-testid"?: string;
 }
 
-export function UploadArea({ selectedFile, onFileSelect, "data-testid": testId }: UploadAreaProps) {
+export function UploadArea({ selectedFile, onFileSelect, disabled = false, hasCompletedConversion = false, "data-testid": testId }: UploadAreaProps) {
   const { toast } = useToast();
 
   const handleFileSelect = useCallback((file: File) => {
+    if (disabled || hasCompletedConversion) {
+      toast({
+        title: "Purchase required",
+        description: "Purchase required for additional conversions. Click 'Convert Another Course' to continue.",
+        variant: "destructive"
+      });
+      return;
+    }
+
     if (file.type !== 'application/vnd.openxmlformats-officedocument.presentationml.presentation' && !file.name.endsWith('.pptx')) {
       toast({
         title: "Invalid file type",
@@ -32,7 +43,7 @@ export function UploadArea({ selectedFile, onFileSelect, "data-testid": testId }
     }
 
     onFileSelect(file);
-  }, [onFileSelect, toast]);
+  }, [onFileSelect, toast, disabled, hasCompletedConversion]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -58,7 +69,7 @@ export function UploadArea({ selectedFile, onFileSelect, "data-testid": testId }
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-testid={testId}>
+    <div className={`bg-white rounded-xl shadow-sm border border-gray-200 p-6 ${disabled || hasCompletedConversion ? 'opacity-50 pointer-events-none' : ''}`} data-testid={testId}>
       <div className="flex items-center justify-between mb-6">
         <div>
           <div className="flex items-center space-x-2">
@@ -67,7 +78,12 @@ export function UploadArea({ selectedFile, onFileSelect, "data-testid": testId }
             </div>
             <h2 className="text-lg font-semibold text-gray-900">Upload PowerPoint File</h2>
           </div>
-          <p className="text-sm text-gray-600 mt-1 ml-8">Convert your .pptx presentation to SCORM 1.2 package</p>
+          <p className="text-sm text-gray-600 mt-1 ml-8">
+            {hasCompletedConversion 
+              ? "Purchase required for additional conversions" 
+              : "Convert your .pptx presentation to SCORM 1.2 package"
+            }
+          </p>
         </div>
         <div className="flex items-center space-x-2 text-sm text-gray-500">
           <div className="w-4 h-4 text-secondary">🛡️</div>
