@@ -28,7 +28,7 @@ export default function Converter() {
                 <ArrowLeftRight className="w-4 h-4 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-semibold text-gray-900">SCORM Converter</h1>
+                <h1 className="text-xl font-semibold text-gray-900">SCORM Converter v0.250817</h1>
                 <p className="text-xs text-gray-500">PowerPoint to SCORM 1.2</p>
               </div>
             </div>

@@ -1,14 +1,29 @@
-# PowerPoint to SCORM Converter
+# SCORM Converter v0.250817
 
 ## Overview
 
-This is a full-stack web application that converts PowerPoint (.pptx) files into SCORM 1.2 compliant e-learning packages with **visually identical HTML/CSS recreations** of slides for interactive training. The application provides a user-friendly interface for uploading PowerPoint presentations, configuring conversion settings, and downloading the resulting SCORM packages that can be deployed to any LMS (Learning Management System).
+SCORM Converter v0.250817 is a full-stack web application that converts PowerPoint (.pptx) files into SCORM 1.2 compliant e-learning packages with **visually identical HTML/CSS recreations** of slides for interactive training. The application provides a user-friendly interface for uploading PowerPoint presentations, configuring conversion settings, and downloading the resulting SCORM packages that can be deployed to any LMS (Learning Management System).
 
 The system extracts slides from PowerPoint files, creates both high-quality slide images AND interactive HTML/CSS recreations that match the original design exactly, then packages them into engaging SCORM courses with navigation controls, click-to-reveal elements, hover effects, progress tracking, and full LMS compatibility.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## Recent Changes
+
+### Version 0.250817 (August 17, 2025)
+- **Version Tracking Implementation**: Added version numbering system with format v0.YYMMDD for easy tracking of changes
+- **Header Update**: Updated application title to "SCORM Converter v0.250817" in main interface
+- **SCORM Player Enhancement**: Added hamburger menu with fullscreen functionality in course player
+  - Hamburger menu positioned in bottom right corner of navigation bar
+  - Native fullscreen API integration with toggle functionality
+  - Click-outside and escape key support for menu interaction
+  - Foundation for future accessibility features
+- **UI Maximization**: Optimized slide viewing area by removing unnecessary padding and margins
+  - Slides now extend edge-to-edge for maximum screen real estate utilization
+  - Maintained top progress bar and bottom navigation intact
+- **Spacing Consistency**: Achieved perfect visual balance with consistent 8-unit spacing throughout interface
 
 ## System Architecture
 
