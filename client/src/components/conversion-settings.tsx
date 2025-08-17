@@ -26,7 +26,7 @@ export function ConversionSettings({ settings, onSettingsChange, "data-testid": 
         <div className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">
           2
         </div>
-        <h3 className="text-lg font-semibold text-gray-900">Conversion Settings</h3>
+        <h3 className="text-lg font-semibold text-gray-900">Select Conversion Settings</h3>
       </div>
       
       <div className="space-y-4">

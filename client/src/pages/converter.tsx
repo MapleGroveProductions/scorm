@@ -79,14 +79,7 @@ export default function Converter() {
           </div>
         )}
 
-        {/* Step 4: Completion Message - Shows in main content area when done */}
-        {conversionId && (
-          <CompletionMessage 
-            conversionId={conversionId} 
-            selectedFile={selectedFile}
-            onConversionComplete={() => setHasCompletedConversion(true)}
-          />
-        )}
+
 
         {/* Bottom Information Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">

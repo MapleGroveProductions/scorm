@@ -155,7 +155,7 @@ export function ProcessStatus({
             3
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-gray-900">Start Conversion</h3>
+            <h3 className="text-lg font-semibold text-gray-900">Convert File</h3>
             {conversion && (
               <p className="text-sm text-gray-600">Progress Status</p>
             )}
@@ -176,35 +176,61 @@ export function ProcessStatus({
             className="h-2"
           />
           <div className="flex justify-between text-xs text-gray-500 mt-1">
-            <span>Converting...</span>
+            <span>Converting... Please be patient. This process may take several minutes.</span>
             <span>{conversion.slideCount ? `${conversion.slideCount} slides` : ''}</span>
           </div>
         </div>
       )}
 
-      {/* Completion Celebration */}
-      {allStepsCompleted && conversion?.status === 'completed' && (
-        <div className="text-center mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
-          <div className="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-2">
-            <CheckCircle className="w-6 h-6 text-white" />
-          </div>
-          <h4 className="text-lg font-semibold text-green-800 mb-1">Conversion Complete!</h4>
-          <p className="text-sm text-green-600">Your SCORM package is ready for download</p>
-        </div>
-      )}
+
       
       <div className="space-y-4">
         {processSteps.map((step, index) => (
-          <div key={index} className="flex items-center space-x-3">
-            {getStepIcon(step)}
-            <div className="flex-1">
-              <p className={`text-sm font-medium ${step.status === 'completed' ? 'text-green-700' : 'text-gray-700'}`}>
-                {step.title}
-              </p>
-              <p className={`text-xs ${step.status === 'completed' ? 'text-green-600' : 'text-gray-500'}`}>
-                {step.description}
-              </p>
+          <div key={index} className="flex items-center justify-between">
+            <div className="flex items-center space-x-3 flex-1">
+              {getStepIcon(step)}
+              <div className="flex-1">
+                <p className={`text-sm font-medium ${step.status === 'completed' ? 'text-green-700' : 'text-gray-700'}`}>
+                  {step.title}
+                </p>
+                <p className={`text-xs ${step.status === 'completed' ? 'text-green-600' : 'text-gray-500'}`}>
+                  {step.description}
+                </p>
+              </div>
             </div>
+            {/* Stats on the right side */}
+            {index === 0 && (
+              <div className="text-xs text-gray-600">
+                <div className="flex items-center justify-between">
+                  <span>SCORM Version:</span>
+                  <span className="font-medium ml-2">1.2</span>
+                </div>
+              </div>
+            )}
+            {index === 1 && (
+              <div className="text-xs text-gray-600">
+                <div className="flex items-center justify-between">
+                  <span>Completion Tracking:</span>
+                  <span className="font-medium text-secondary ml-2">✓ Enabled</span>
+                </div>
+              </div>
+            )}
+            {index === 2 && (
+              <div className="text-xs text-gray-600">
+                <div className="flex items-center justify-between">
+                  <span>Progress Tracking:</span>
+                  <span className="font-medium text-secondary ml-2">✓ Enabled</span>
+                </div>
+              </div>
+            )}
+            {index === 3 && (
+              <div className="text-xs text-gray-600">
+                <div className="flex items-center justify-between">
+                  <span>LMS Compatibility:</span>
+                  <span className="font-medium text-secondary ml-2">✓ Universal</span>
+                </div>
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -231,14 +257,26 @@ export function ProcessStatus({
       )}
 
       {allStepsCompleted && conversion?.status === 'completed' && (
-        <Button 
-          className="w-full mt-4 bg-green-600 hover:bg-green-700"
-          onClick={() => window.open(`/api/download/${conversionId}`, '_blank')}
-          data-testid="button-download-scorm"
-        >
-          <Download className="w-4 h-4 mr-2" />
-          Download SCORM Package
-        </Button>
+        <div className="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4 mt-6">
+          <Button 
+            onClick={() => window.open(`/api/download/${conversionId}`, '_blank')} 
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold"
+            data-testid="button-download-scorm"
+          >
+            <Download className="w-5 h-5 mr-2" />
+            Download SCORM Package
+          </Button>
+          
+          <Button 
+            onClick={() => window.location.reload()}
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold"
+            data-testid="button-convert-another"
+          >
+            Convert Another Course
+          </Button>
+        </div>
       )}
     </div>
   );
