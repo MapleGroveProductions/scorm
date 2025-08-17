@@ -11,7 +11,7 @@ export default function Converter() {
   const [conversionId, setConversionId] = useState<string | null>(null);
   const [hasCompletedConversion, setHasCompletedConversion] = useState<boolean>(false);
   const [settings, setSettings] = useState({
-    imageQuality: "high" as "high" | "standard",
+    imageQuality: "standard" as "high" | "standard",
     includeNotes: true,
     autoAdvance: "manual" as "manual" | "5sec" | "10sec" | "15sec" | "30sec",
     mobileOptimization: "standard" as "standard" | "tablet" | "phone",

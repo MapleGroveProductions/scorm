@@ -45,8 +45,8 @@ export function ConversionSettings({ settings, onSettingsChange, "data-testid": 
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="high">High</SelectItem>
               <SelectItem value="standard">Standard</SelectItem>
+              <SelectItem value="high">High</SelectItem>
               <SelectItem value="lossless" disabled className="opacity-50 cursor-not-allowed">Lossless (Coming Soon)</SelectItem>
             </SelectContent>
           </Select>
