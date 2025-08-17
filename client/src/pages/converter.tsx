@@ -93,7 +93,7 @@ export default function Converter() {
             </div>
             
             <div className="space-y-3">
-              {['Moodle', 'Blackboard', 'Canvas', 'Cornerstone', 'SAP SuccessFactors'].map((platform) => (
+              {['Cornerstone OnDemand', 'SAP SuccessFactors', 'Workday Learning', 'Docebo', 'Moodle'].map((platform) => (
                 <div key={platform} className="flex items-center justify-between">
                   <span className="text-sm text-gray-700">{platform}</span>
                   <div className="w-4 h-4 text-secondary">✓</div>
