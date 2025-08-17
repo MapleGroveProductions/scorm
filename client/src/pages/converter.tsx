@@ -94,9 +94,9 @@ export default function Converter() {
             
             <div className="space-y-3">
               {['Cornerstone OnDemand', 'SAP SuccessFactors', 'Workday Learning', 'Docebo', 'Moodle'].map((platform) => (
-                <div key={platform} className="flex items-center justify-between">
-                  <span className="text-sm text-gray-700">{platform}</span>
+                <div key={platform} className="flex items-center space-x-3">
                   <div className="w-4 h-4 text-secondary">✓</div>
+                  <span className="text-sm text-gray-700">{platform}</span>
                 </div>
               ))}
             </div>
