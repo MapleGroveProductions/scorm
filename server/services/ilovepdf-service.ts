@@ -12,9 +12,38 @@ export interface ILovePDFTask {
 export class ILovePDFService {
   private apiKey: string;
   private baseUrl = 'https://api.ilovepdf.com/v1';
+  private authToken: string | null = null;
 
   constructor(apiKey: string) {
     this.apiKey = apiKey;
+  }
+
+  private async getAuthToken(): Promise<string> {
+    if (this.authToken) {
+      return this.authToken;
+    }
+
+    console.log('🔐 Getting authentication token...');
+    const response = await fetch(`${this.baseUrl}/auth`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        public_key: this.apiKey
+      })
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error(`❌ Auth Error:`, errorText);
+      throw new Error(`Authentication failed: ${response.status} ${errorText}`);
+    }
+
+    const data: any = await response.json();
+    this.authToken = data.token;
+    console.log('✅ Authentication successful');
+    return this.authToken;
   }
 
   async convertPowerPointToImages(pptxPath: string, outputDir: string): Promise<string[]> {
@@ -49,7 +78,7 @@ export class ILovePDFService {
     console.log('📝 Starting office → PDF conversion task...');
     
     // Start office to PDF task
-    const task = await this.startTask('office');
+    const task = await this.startTask('officepdf');
     console.log(`📋 Created task: ${task.task} on server: ${task.server}`);
     
     // Upload PPTX file
@@ -106,19 +135,27 @@ export class ILovePDFService {
   }
 
   private async startTask(tool: string): Promise<ILovePDFTask> {
+    console.log(`🔄 Starting ${tool} task...`);
+    
+    const token = await this.getAuthToken();
+    
     const response = await fetch(`${this.baseUrl}/start/${tool}`, {
       method: 'GET',
       headers: {
-        'Authorization': `Bearer ${this.apiKey}`
+        'Authorization': `Bearer ${token}`
       }
     });
 
+    console.log(`📡 API Response Status: ${response.status}`);
+
     if (!response.ok) {
       const errorText = await response.text();
+      console.error(`❌ API Error Response:`, errorText);
       throw new Error(`Failed to start ${tool} task: ${response.status} ${errorText}`);
     }
 
     const data: any = await response.json();
+    console.log(`📋 Task Created Successfully:`, data);
     return {
       server: data.server,
       task: data.task
@@ -126,65 +163,94 @@ export class ILovePDFService {
   }
 
   private async uploadFile(task: ILovePDFTask, filePath: string): Promise<any> {
+    console.log(`📤 Uploading file to: https://${task.server}/v1/upload`);
+    
+    const token = await this.getAuthToken();
+    
     const form = new (FormData as any)();
     form.append('task', task.task);
     form.append('file', fs.createReadStream(filePath));
 
-    const response = await fetch(`${task.server}/upload`, {
+    const response = await fetch(`https://${task.server}/v1/upload`, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${this.apiKey}`,
+        'Authorization': `Bearer ${token}`,
         ...form.getHeaders()
       },
       body: form
     });
 
+    console.log(`📤 Upload Response Status: ${response.status}`);
+
     if (!response.ok) {
       const errorText = await response.text();
+      console.error(`❌ Upload Error:`, errorText);
       throw new Error(`Failed to upload file: ${response.status} ${errorText}`);
     }
 
-    return await response.json();
+    const result = await response.json();
+    console.log(`✅ Upload Success:`, result);
+    return result;
   }
 
   private async processTask(task: ILovePDFTask, params: any = {}): Promise<any> {
+    console.log(`⚙️ Processing task at: https://${task.server}/v1/process`);
+    
+    const token = await this.getAuthToken();
+    
     const body = {
       task: task.task,
+      tool: params.tool || 'officepdf',
       ...params
     };
 
-    const response = await fetch(`${task.server}/process`, {
+    console.log(`📤 Process Request Body:`, body);
+
+    const response = await fetch(`https://${task.server}/v1/process`, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${this.apiKey}`,
+        'Authorization': `Bearer ${token}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(body)
     });
 
+    console.log(`⚙️ Process Response Status: ${response.status}`);
+
     if (!response.ok) {
       const errorText = await response.text();
+      console.error(`❌ Process Error:`, errorText);
       throw new Error(`Failed to process task: ${response.status} ${errorText}`);
     }
 
-    return await response.json();
+    const result = await response.json();
+    console.log(`✅ Process Success:`, result);
+    return result;
   }
 
   private async downloadFile(task: ILovePDFTask, outputPath: string): Promise<void> {
-    const response = await fetch(`${task.server}/download/${task.task}`, {
+    console.log(`📥 Downloading from: https://${task.server}/v1/download/${task.task}`);
+    
+    const token = await this.getAuthToken();
+    
+    const response = await fetch(`https://${task.server}/v1/download/${task.task}`, {
       method: 'GET',
       headers: {
-        'Authorization': `Bearer ${this.apiKey}`
+        'Authorization': `Bearer ${token}`
       }
     });
 
+    console.log(`📥 Download Response Status: ${response.status}`);
+
     if (!response.ok) {
       const errorText = await response.text();
+      console.error(`❌ Download Error:`, errorText);
       throw new Error(`Failed to download file: ${response.status} ${errorText}`);
     }
 
     const buffer = await response.buffer();
     fs.writeFileSync(outputPath, buffer);
+    console.log(`✅ File saved to: ${outputPath}`);
   }
 
   private async extractImagesFromZip(zipPath: string, outputDir: string): Promise<string[]> {
@@ -247,19 +313,31 @@ export class ILovePDFService {
 
   async checkAPIStatus(): Promise<boolean> {
     try {
-      console.log('🔍 Checking iLovePDF API status...');
-      const response = await fetch(`${this.baseUrl}/start/office`, {
-        method: 'GET',
+      console.log('🔍 Testing iLovePDF API connectivity...');
+      console.log(`🌐 API Base URL: ${this.baseUrl}`);
+      console.log(`🔑 Public Key Present: ${this.apiKey ? 'Yes' : 'No'}`);
+      console.log(`🔑 Public Key Preview: ${this.apiKey ? this.apiKey.substring(0, 10) + '...' : 'None'}`);
+      
+      // Try a simple API call to check authentication
+      const response = await fetch(`${this.baseUrl}/start/officepdf`, {
+        method: 'POST',
         headers: {
-          'Authorization': `Bearer ${this.apiKey}`
-        }
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          public_key: this.apiKey
+        })
       });
 
+      console.log(`📡 Test Response Status: ${response.status}`);
+      const responseText = await response.text();
+      console.log(`📡 Test Response Body:`, responseText);
+
       const isOk = response.ok;
-      console.log(`📡 API Status: ${isOk ? '✅ Available' : '❌ Unavailable'} (${response.status})`);
+      console.log(`📊 API Status: ${isOk ? '✅ Ready' : '❌ Error'}`);
       return isOk;
     } catch (error: any) {
-      console.error('❌ iLovePDF API check failed:', error?.message);
+      console.error('❌ API connectivity test failed:', error?.message);
       return false;
     }
   }
