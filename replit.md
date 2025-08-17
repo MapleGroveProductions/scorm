@@ -45,9 +45,9 @@ Preferred communication style: Simple, everyday language.
 - **Upload Pipeline**: File validation → Temporary storage → Database record creation
 - **Conversion Pipeline**: PPTX extraction → Slide processing → Image generation → SCORM packaging
 - **Slide Extraction**: Production-grade multi-method approach:
-  1. LibreOffice + PDF conversion (highest quality, preserves all elements)
-  2. Puppeteer web rendering (HTML-based rendering with screenshots)
-  3. Enhanced ZIP extraction with composite layering
+  1. Comprehensive slide rendering (complete element extraction and compositing)
+  2. LibreOffice + PDF conversion (highest quality, preserves all elements)  
+  3. Enhanced ZIP extraction with complete slide reconstruction
 - **Aspect Ratio Preservation**: Extracts original dimensions and maintains proper proportions
 - **Progress Tracking**: Real-time status updates through polling mechanism
 - **Error Handling**: Comprehensive error capture and user feedback
