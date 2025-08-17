@@ -147,52 +147,50 @@ export default function Converter() {
         </div>
 
         {/* Technical Specifications */}
-        <div className="bg-white py-12 px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8">Technical Specifications</h3>
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+          <h3 className="text-lg font-semibold text-gray-900 mb-6 text-center">Technical Specifications</h3>
+          
+          <div className="flex justify-center items-center flex-wrap gap-4 md:gap-6">
+            <div className="group flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-blue-50 hover:border-blue-200 hover:scale-105 hover:shadow-lg hover:shadow-blue-100 min-w-48 justify-center">
+              <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center group-hover:bg-blue-100 transition-colors duration-300">
+                <Code className="w-4 h-4 text-gray-600 group-hover:text-blue-600 transition-colors duration-300" />
+              </div>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-blue-700 whitespace-nowrap transition-colors duration-300">SCORM 1.2</span>
+            </div>
             
-            <div className="flex justify-center items-center flex-wrap gap-4 md:gap-6">
-              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
-                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <Code className="w-4 h-4 text-gray-600" />
-                </div>
-                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">SCORM 1.2</span>
+            <div className="group flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-green-50 hover:border-green-200 hover:scale-105 hover:shadow-lg hover:shadow-green-100 min-w-48 justify-center">
+              <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center group-hover:bg-green-100 transition-colors duration-300">
+                <Smartphone className="w-4 h-4 text-gray-600 group-hover:text-green-600 transition-colors duration-300" />
               </div>
-              
-              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
-                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <Smartphone className="w-4 h-4 text-gray-600" />
-                </div>
-                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">HTML5 Player</span>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-green-700 whitespace-nowrap transition-colors duration-300">HTML5 Player</span>
+            </div>
+            
+            <div className="group flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-purple-50 hover:border-purple-200 hover:scale-105 hover:shadow-lg hover:shadow-purple-100 min-w-48 justify-center">
+              <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center group-hover:bg-purple-100 transition-colors duration-300">
+                <Globe className="w-4 h-4 text-gray-600 group-hover:text-purple-600 transition-colors duration-300" />
               </div>
-              
-              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
-                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <Globe className="w-4 h-4 text-gray-600" />
-                </div>
-                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Cross-Browser</span>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-purple-700 whitespace-nowrap transition-colors duration-300">Cross-Browser</span>
+            </div>
+            
+            <div className="group flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-orange-50 hover:border-orange-200 hover:scale-105 hover:shadow-lg hover:shadow-orange-100 min-w-48 justify-center">
+              <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center group-hover:bg-orange-100 transition-colors duration-300">
+                <TrendingUp className="w-4 h-4 text-gray-600 group-hover:text-orange-600 transition-colors duration-300" />
               </div>
-              
-              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
-                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <TrendingUp className="w-4 h-4 text-gray-600" />
-                </div>
-                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Progress Tracking</span>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-orange-700 whitespace-nowrap transition-colors duration-300">Progress Tracking</span>
+            </div>
+            
+            <div className="group flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-indigo-50 hover:border-indigo-200 hover:scale-105 hover:shadow-lg hover:shadow-indigo-100 min-w-48 justify-center">
+              <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center group-hover:bg-indigo-100 transition-colors duration-300">
+                <GraduationCap className="w-4 h-4 text-gray-600 group-hover:text-indigo-600 transition-colors duration-300" />
               </div>
-              
-              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
-                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <GraduationCap className="w-4 h-4 text-gray-600" />
-                </div>
-                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">LMS Compatible</span>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-indigo-700 whitespace-nowrap transition-colors duration-300">LMS Compatible</span>
+            </div>
+            
+            <div className="group flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-emerald-50 hover:border-emerald-200 hover:scale-105 hover:shadow-lg hover:shadow-emerald-100 min-w-48 justify-center">
+              <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center group-hover:bg-emerald-100 transition-colors duration-300">
+                <Shield className="w-4 h-4 text-gray-600 group-hover:text-emerald-600 transition-colors duration-300" />
               </div>
-              
-              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
-                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <Shield className="w-4 h-4 text-gray-600" />
-                </div>
-                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Accessibility Ready</span>
-              </div>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-emerald-700 whitespace-nowrap transition-colors duration-300">Accessibility Ready</span>
             </div>
           </div>
         </div>
