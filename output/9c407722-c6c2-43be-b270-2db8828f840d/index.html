@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recording Session Guidelines - SCORM Player</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #374151;
+        }
+        
+        .player-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            height: 100vh;
+            gap: 20px;
+        }
+        
+        .progress-section {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .slide-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            width: 100%;
+            max-height: 75vh;
+        }
+        
+        .slide-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            border-radius: 4px;
+            transition: opacity 0.3s ease;
+            object-fit: contain;
+        }
+        
+        .slide-image.loading {
+            opacity: 0.7;
+        }
+        
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .nav-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .prev-btn {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        
+        .prev-btn:hover:not(:disabled) {
+            background: #e5e7eb;
+            border-color: #9ca3af;
+        }
+        
+        .next-btn {
+            background: #2563eb;
+            color: white;
+            border: 1px solid #2563eb;
+        }
+        
+        .next-btn:hover:not(:disabled) {
+            background: #1d4ed8;
+            border-color: #1d4ed8;
+        }
+        
+        .progress-info {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .progress-left {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .progress-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex: 0 0 auto;
+        }
+        
+        .slide-counter {
+            font-weight: 600;
+            color: #374151;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .progress-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            max-width: 300px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+        
+        .slide-notes {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        
+        .slide-notes h4 {
+            margin-bottom: 12px;
+            color: #374151;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .completion-badge {
+            background: #10b981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e5e7eb;
+            border-top: 2px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .player-container {
+                padding: 10px;
+                gap: 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .progress-info {
+                width: 100%;
+            }
+            
+            .slide-container {
+                max-height: 60vh;
+            }
+            
+            .progress-info {
+                flex-direction: column;
+                gap: 10px;
+                padding: 0 10px;
+            }
+            
+            .progress-left {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                width: 100%;
+            }
+            
+            .progress-right {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .progress-container {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+            
+            .slide-container {
+                max-height: 55vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="player-container">
+        <!-- Progress Section (Top) -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <div class="progress-left">
+                    <div id="slideCounter" class="slide-counter">Slide 1 of 4</div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill" style="width: 25%"></div>
+                        </div>
+                        <div id="progressText" class="progress-text">25% Complete</div>
+                    </div>
+                </div>
+                <div class="progress-right">
+                    <div id="completionBadge" class="completion-badge" style="display: none;">
+                        ✓ Course Complete
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide Display (Center) -->
+        <div class="slide-container">
+            <img id="slideImage" class="slide-image" src="slides/slide_001.png" alt="Slide 1" onerror="handleImageError(this)">
+        </div>
+        
+        <!-- Navigation Controls (Bottom) -->
+        <div class="controls">
+            <div class="nav-buttons">
+                <button id="prevBtn" class="nav-btn prev-btn" title="Previous slide">
+                    ← Previous
+                </button>
+                <button id="nextBtn" class="nav-btn next-btn" title="Next slide">
+                    Next →
+                </button>
+            </div>
+        </div>
+        
+        <div id="slideNotes" class="slide-notes" style="display: none;">
+            <h4>📝 Slide Notes</h4>
+            <div id="notesContent"></div>
+        </div>
+        
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <strong>Error:</strong> <span id="errorText"></span>
+        </div>
+    </div>
+
+    <script src="scorm-api.js"></script>
+    <script>
+        class SCORMPlayer {
+            constructor() {
+                this.currentSlide = 1;
+                this.totalSlides = 4;
+                this.slides = [{"slideNumber":1,"notes":null},{"slideNumber":2,"notes":null},{"slideNumber":3,"notes":null},{"slideNumber":4,"notes":null}];
+                this.settings = {"imageQuality":"standard","includeNotes":true,"autoAdvance":"manual","mobileOptimization":"standard"};
+                this.courseTitle = 'Recording Session Guidelines';
+                this.isCompleted = false;
+                
+                this.initializeSCORM();
+                this.initializePlayer();
+                this.restoreProgress();
+            }
+            
+            initializeSCORM() {
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        const result = scormAPI.Initialize();
+                        if (result === 'true') {
+                            console.log('SCORM API initialized successfully');
+                            // Set initial values
+                            scormAPI.SetValue('cmi.core.lesson_status', 'incomplete');
+                            scormAPI.SetValue('cmi.core.score.min', '0');
+                            scormAPI.SetValue('cmi.core.score.max', '100');
+                            scormAPI.Commit();
+                        } else {
+                            console.warn('SCORM API initialization failed');
+                        }
+                    } else {
+                        console.warn('SCORM API not available - running in preview mode');
+                    }
+                } catch (error) {
+                    console.error('SCORM initialization error:', error);
+                    this.showError('SCORM initialization failed. Course may not track progress properly.');
+                }
+            }
+            
+            initializePlayer() {
+                // Get DOM elements
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.slideImage = document.getElementById('slideImage');
+                this.slideCounter = document.getElementById('slideCounter');
+                this.progressFill = document.getElementById('progressFill');
+                this.progressText = document.getElementById('progressText');
+                this.slideNotes = document.getElementById('slideNotes');
+                this.notesContent = document.getElementById('notesContent');
+                this.completionBadge = document.getElementById('completionBadge');
+                
+                // Add event listeners
+                this.prevBtn.addEventListener('click', () => this.previousSlide());
+                this.nextBtn.addEventListener('click', () => this.nextSlide());
+                
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft' && !this.prevBtn.disabled) {
+                        this.previousSlide();
+                    } else if (e.key === 'ArrowRight' && !this.nextBtn.disabled) {
+                        this.nextSlide();
+                    }
+                });
+                
+                // Initial display update
+                this.updateDisplay();
+                this.updateProgress();
+            }
+            
+            restoreProgress() {
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        const savedLocation = scormAPI.GetValue('cmi.core.lesson_location');
+                        if (savedLocation && !isNaN(parseInt(savedLocation))) {
+                            this.currentSlide = parseInt(savedLocation);
+                            this.updateDisplay();
+                            this.updateProgress();
+                        }
+                        
+                        const lessonStatus = scormAPI.GetValue('cmi.core.lesson_status');
+                        if (lessonStatus === 'completed') {
+                            this.isCompleted = true;
+                            this.showCompletionBadge();
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error restoring progress:', error);
+                }
+            }
+            
+            nextSlide() {
+                if (this.currentSlide < this.totalSlides) {
+                    this.currentSlide++;
+                    this.updateDisplay();
+                    this.updateProgress();
+                    this.updateSCORM();
+                    
+                    // Auto-advance logic
+                    if (this.settings.autoAdvance && this.currentSlide < this.totalSlides) {
+                        setTimeout(() => {
+                            if (this.currentSlide < this.totalSlides) {
+                                this.nextSlide();
+                            }
+                        }, 5000); // 5 second auto-advance
+                    }
+                }
+            }
+            
+            previousSlide() {
+                if (this.currentSlide > 1) {
+                    this.currentSlide--;
+                    this.updateDisplay();
+                    this.updateProgress();
+                    this.updateSCORM();
+                }
+            }
+            
+            updateDisplay() {
+                const slideNum = this.currentSlide.toString().padStart(3, '0');
+                const newSrc = `slides/slide_${slideNum}.png`;
+                
+                // Add loading state
+                this.slideImage.classList.add('loading');
+                
+                // Update image with error handling
+                this.slideImage.onload = () => {
+                    this.slideImage.classList.remove('loading');
+                };
+                
+                this.slideImage.src = newSrc;
+                this.slideImage.alt = `Slide ${this.currentSlide} of ${this.totalSlides}`;
+                
+                // Update counter
+                this.slideCounter.textContent = `Slide ${this.currentSlide} of ${this.totalSlides}`;
+                
+                // Update navigation buttons
+                this.prevBtn.disabled = this.currentSlide === 1;
+                this.nextBtn.disabled = this.currentSlide === this.totalSlides;
+                
+                if (this.currentSlide === this.totalSlides) {
+                    this.nextBtn.innerHTML = 'Complete Course';
+                } else {
+                    this.nextBtn.innerHTML = 'Next →';
+                }
+                
+                // Update slide notes
+                this.updateSlideNotes();
+                
+                // Hide error message if visible
+                this.hideError();
+            }
+            
+            updateSlideNotes() {
+                const slideData = this.slides.find(s => s.slideNumber === this.currentSlide);
+                if (this.settings.includeNotes && slideData && slideData.notes && slideData.notes.trim()) {
+                    this.notesContent.textContent = slideData.notes;
+                    this.slideNotes.style.display = 'block';
+                } else {
+                    this.slideNotes.style.display = 'none';
+                }
+            }
+            
+            updateProgress() {
+                const progressPercentage = Math.round((this.currentSlide / this.totalSlides) * 100);
+                this.progressFill.style.width = progressPercentage + '%';
+                this.progressText.textContent = `${progressPercentage}% Complete`;
+                
+                // Check for completion
+                if (this.currentSlide === this.totalSlides && !this.isCompleted) {
+                    setTimeout(() => {
+                        this.markComplete();
+                    }, 1000);
+                }
+            }
+            
+            updateSCORM() {
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        const progressPercentage = Math.round((this.currentSlide / this.totalSlides) * 100);
+                        scormAPI.SetValue('cmi.core.lesson_location', this.currentSlide.toString());
+                        scormAPI.SetValue('cmi.core.score.raw', progressPercentage.toString());
+                        
+                        if (progressPercentage > 0) {
+                            scormAPI.SetValue('cmi.core.lesson_status', 'incomplete');
+                        }
+                        
+                        scormAPI.Commit();
+                    }
+                } catch (error) {
+                    console.error('SCORM update error:', error);
+                }
+            }
+            
+            markComplete() {
+                this.isCompleted = true;
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        scormAPI.SetValue('cmi.core.lesson_status', 'completed');
+                        scormAPI.SetValue('cmi.core.score.raw', '100');
+                        scormAPI.Commit();
+                        console.log('Course marked as completed');
+                    }
+                    this.showCompletionBadge();
+                } catch (error) {
+                    console.error('Error marking course complete:', error);
+                }
+            }
+            
+            showCompletionBadge() {
+                this.completionBadge.style.display = 'inline-flex';
+            }
+            
+            showError(message) {
+                const errorMessage = document.getElementById('errorMessage');
+                const errorText = document.getElementById('errorText');
+                errorText.textContent = message;
+                errorMessage.style.display = 'block';
+            }
+            
+            hideError() {
+                const errorMessage = document.getElementById('errorMessage');
+                errorMessage.style.display = 'none';
+            }
+        }
+        
+        // Global error handler for images
+        function handleImageError(img) {
+            img.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yMDAgMTAwVjIwME0xNTAgMTUwSDI1ME0xNzUgMTI1TDIyNSAxNzVNMjI1IDEyNUwxNzUgMTc1IiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkI3Mjg0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCI+U2xpZGUgbm90IGZvdW5kPC90ZXh0Pgo8L3N2Zz4K';
+            img.alt = 'Slide not found';
+        }
+        
+        // Initialize player when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                new SCORMPlayer();
+            } catch (error) {
+                console.error('Failed to initialize SCORM player:', error);
+                document.querySelector('.player-container').innerHTML = 
+                    '<div class="error-message" style="display: block;"><strong>Error:</strong> Failed to initialize course player.</div>';
+            }
+        });
+        
+        // Handle page unload
+        window.addEventListener('beforeunload', function() {
+            try {
+                if (typeof scormAPI !== 'undefined') {
+                    scormAPI.Terminate();
+                }
+            } catch (error) {
+                console.warn('SCORM termination error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
