@@ -147,51 +147,51 @@ export default function Converter() {
         </div>
 
         {/* Technical Specifications */}
-        <div className="technical-specs py-10 px-8 bg-gradient-to-br from-gray-50 to-white my-10 border-t border-b border-gray-200">
-          <div className="specs-container max-w-4xl mx-auto text-center">
-            <h3 className="specs-title text-2xl font-semibold text-gray-900 mb-8">Technical Specifications</h3>
+        <div className="bg-white py-12 px-8">
+          <div className="max-w-4xl mx-auto text-center">
+            <h3 className="text-2xl font-bold text-gray-900 mb-8">Technical Specifications</h3>
             
-            <div className="specs-grid flex justify-center items-center flex-wrap gap-6 md:gap-8">
-              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
-                <div className="spec-icon w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
-                  <Code className="w-4 h-4 text-blue-600" />
+            <div className="flex justify-center items-center flex-wrap gap-4 md:gap-6">
+              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
+                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <Code className="w-4 h-4 text-gray-600" />
                 </div>
-                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">SCORM 1.2</span>
+                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">SCORM 1.2</span>
               </div>
               
-              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
-                <div className="spec-icon w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
-                  <Smartphone className="w-4 h-4 text-green-600" />
+              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
+                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <Smartphone className="w-4 h-4 text-gray-600" />
                 </div>
-                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">HTML5 Player</span>
+                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">HTML5 Player</span>
               </div>
               
-              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
-                <div className="spec-icon w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center">
-                  <Globe className="w-4 h-4 text-purple-600" />
+              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
+                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <Globe className="w-4 h-4 text-gray-600" />
                 </div>
-                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">Cross-Browser</span>
+                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Cross-Browser</span>
               </div>
               
-              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
-                <div className="spec-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center">
-                  <TrendingUp className="w-4 h-4 text-orange-600" />
+              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
+                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <TrendingUp className="w-4 h-4 text-gray-600" />
                 </div>
-                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">Progress Tracking</span>
+                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Progress Tracking</span>
               </div>
               
-              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
-                <div className="spec-icon w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center">
-                  <GraduationCap className="w-4 h-4 text-indigo-600" />
+              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
+                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <GraduationCap className="w-4 h-4 text-gray-600" />
                 </div>
-                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">LMS Compatible</span>
+                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">LMS Compatible</span>
               </div>
               
-              <div className="spec-item flex items-center gap-3 py-4 px-6 bg-white rounded-full border border-gray-200 transition-all duration-300 hover:transform hover:translate-y-[-2px] hover:shadow-[0_4px_15px_rgba(0,0,0,0.08)] hover:border-blue-400 min-w-52 justify-center">
-                <div className="spec-icon w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center">
-                  <Shield className="w-4 h-4 text-emerald-600" />
+              <div className="flex items-center gap-3 py-3 px-5 bg-gray-50 rounded-full border border-gray-200 transition-all duration-300 hover:bg-gray-100 min-w-48 justify-center">
+                <div className="w-7 h-7 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <Shield className="w-4 h-4 text-gray-600" />
                 </div>
-                <span className="spec-text text-base font-medium text-gray-900 whitespace-nowrap">Accessibility Ready</span>
+                <span className="text-sm font-medium text-gray-700 whitespace-nowrap">Accessibility Ready</span>
               </div>
             </div>
           </div>
