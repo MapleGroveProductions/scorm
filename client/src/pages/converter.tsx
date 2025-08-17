@@ -3,6 +3,7 @@ import { UploadArea } from "@/components/upload-area";
 import { ConversionSettings } from "@/components/conversion-settings";
 import { ProcessStatus } from "@/components/process-status";
 import { DownloadSection } from "@/components/download-section";
+import { ProgressBanner } from "@/components/progress-banner";
 import { ArrowLeftRight, Shield, Info, Code, Smartphone, Globe, TrendingUp } from "lucide-react";
 
 export default function Converter() {
@@ -37,20 +38,8 @@ export default function Converter() {
         </div>
       </header>
 
-      {/* Sticky Progress Bar - Only show during conversion */}
-      {conversionId && (
-        <div className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <ProcessStatus 
-              selectedFile={selectedFile}
-              settings={settings}
-              conversionId={conversionId}
-              onConversionStart={setConversionId}
-              data-testid="sticky-process-status"
-            />
-          </div>
-        </div>
-      )}
+      {/* Sticky Progress Banner - Shows during conversion */}
+      {conversionId && <ProgressBanner conversionId={conversionId} selectedFile={selectedFile} />}
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -71,8 +60,8 @@ export default function Converter() {
 
           {/* Right Column - Status and Compatibility */}
           <div className="space-y-6">
-            {/* Only show process status in sidebar when NOT converting */}
-            {!conversionId && (
+            {/* Always show process status when not converting */}
+            {!conversionId ? (
               <ProcessStatus 
                 selectedFile={selectedFile}
                 settings={settings}
@@ -80,10 +69,8 @@ export default function Converter() {
                 onConversionStart={setConversionId}
                 data-testid="process-status"
               />
-            )}
-
-            {/* Show download section when converting or completed */}
-            {conversionId && (
+            ) : (
+              /* Show download section when converting or completed */
               <DownloadSection 
                 conversionId={conversionId}
                 data-testid="download-section"
