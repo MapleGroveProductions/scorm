@@ -48,17 +48,16 @@ Preferred communication style: Simple, everyday language.
   1. Comprehensive slide rendering (complete element extraction and compositing)
   2. LibreOffice + PDF conversion (highest quality, preserves all elements)  
   3. Enhanced ZIP extraction with complete slide reconstruction
-- **Visual Recreation Engine**: Creates visually identical HTML/CSS versions of slides:
-  1. Analyzes slide elements (text, images, graphics, backgrounds)
-  2. Converts to responsive CSS with exact positioning and styling
-  3. Adds interactive elements (click-to-reveal, hover effects, navigation)
-  4. Maintains original fonts, colors, layouts, and proportions
-- **Interactive Training Features**: Enhanced SCORM packages with:
-  1. Slide navigation with keyboard/touch support
-  2. Progress tracking and completion animations
-  3. Click-to-reveal content areas
-  4. Hover effects on interactive elements
-  5. Mobile-responsive design
+- **iLovePDF API Integration**: Primary conversion method using external API:
+  1. PPTX → PDF → JPG conversion workflow
+  2. High-quality image output preserving slide fidelity
+  3. Free tier: 250 files per month
+  4. Reliable cloud-based processing
+- **Simple Image-Based Training**: Clean SCORM packages with:
+  1. Sequential JPG slide display
+  2. Navigation controls and progress tracking
+  3. Mobile-responsive design
+  4. Standard SCORM 1.2 compliance
 - **Aspect Ratio Preservation**: Extracts original dimensions and maintains proper proportions
 - **Progress Tracking**: Real-time status updates through polling mechanism
 - **Error Handling**: Comprehensive error capture and user feedback

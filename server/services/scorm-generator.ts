@@ -96,15 +96,7 @@ export class SCORMGenerator {
   }
 
   private async generatePlayer(slides: SlideData[], settings: ConversionSettings, fileName: string): Promise<void> {
-    // Check if we have visual recreations
-    const hasVisualRecreations = slides.some(slide => (slide as any).htmlContent);
-    
-    if (hasVisualRecreations) {
-      await this.generateVisualTrainingPlayer(slides, settings, fileName);
-      return;
-    }
-
-    // Fall back to template-based approach
+    // Use simple image-based player
     const templatePath = path.join(this.templateDir, 'scorm-player.html');
     
     if (!fs.existsSync(templatePath)) {

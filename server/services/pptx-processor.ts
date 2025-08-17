@@ -7,7 +7,7 @@ import { exec } from 'child_process';
 import { promisify } from 'util';
 import * as yauzl from 'yauzl';
 import { ConversionSettings } from '@shared/schema';
-import { VisualRecreationEngine, RecreatedSlide } from './visual-recreation-engine';
+import { ILovePDFService } from './ilovepdf-service';
 
 const execAsync = promisify(exec);
 
@@ -18,30 +18,32 @@ export interface SlideData {
   aspectRatio?: number;
   originalWidth?: number;
   originalHeight?: number;
-  visualRecreation?: RecreatedSlide;
-  htmlContent?: string;
 }
 
 export class PPTXProcessor {
   private workDir: string;
-  private visualEngine: VisualRecreationEngine;
+  private ilovePdfService: ILovePDFService;
 
   constructor(workDir: string = './temp') {
     this.workDir = workDir;
-    this.visualEngine = new VisualRecreationEngine(workDir);
+    this.ilovePdfService = new ILovePDFService(process.env.ILOVEPDF_API_KEY || '');
     if (!fs.existsSync(workDir)) {
       fs.mkdirSync(workDir, { recursive: true });
     }
   }
 
   async processPPTX(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
-    console.log('Starting PowerPoint processing with comprehensive slide rendering...');
+    console.log('Starting PowerPoint processing with iLovePDF API...');
     
-    // Method 1: Try comprehensive slide rendering (production grade)
-    const slides = await this.renderSlidesComprehensive(filePath, settings);
-    if (slides.length > 0) {
-      console.log(`Successfully rendered ${slides.length} slides with comprehensive method`);
-      return slides;
+    // Method 1: Try iLovePDF API conversion (preferred)
+    try {
+      const apiAvailable = await this.ilovePdfService.checkAPIStatus();
+      if (apiAvailable) {
+        console.log('Using iLovePDF API for conversion...');
+        return await this.convertWithILovePDF(filePath, settings);
+      }
+    } catch (error) {
+      console.log('iLovePDF API not available, falling back to local methods...');
     }
 
     // Method 2: Try LibreOffice conversion if available
@@ -55,9 +57,65 @@ export class PPTXProcessor {
       console.log('LibreOffice not available, continuing with other methods...');
     }
 
-    // Method 3: Enhanced ZIP extraction with complete element compositing
-    console.log('Using enhanced ZIP extraction with complete slide reconstruction...');
+    // Method 3: Enhanced ZIP extraction as fallback
+    console.log('Using enhanced ZIP extraction as fallback...');
     return await this.enhancedZipExtraction(filePath, settings);
+  }
+
+  private async convertWithILovePDF(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
+    console.log('Converting PowerPoint using iLovePDF API...');
+    
+    try {
+      // Create output directory for this conversion
+      const outputDir = path.join(this.workDir, 'ilovepdf_output');
+      if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
+      }
+
+      // Convert PPTX to images using iLovePDF
+      const imageFiles = await this.ilovePdfService.convertPowerPointToImages(filePath, outputDir);
+      
+      if (imageFiles.length === 0) {
+        throw new Error('No images generated from PowerPoint file');
+      }
+
+      // Create slide data from the generated images
+      const slides: SlideData[] = [];
+      
+      for (let i = 0; i < imageFiles.length; i++) {
+        const imagePath = imageFiles[i];
+        const slideNumber = i + 1;
+        
+        // Get image dimensions for aspect ratio
+        let aspectRatio = 16/9; // Default aspect ratio
+        try {
+          const sharp = require('sharp');
+          const metadata = await sharp(imagePath).metadata();
+          if (metadata.width && metadata.height) {
+            aspectRatio = metadata.width / metadata.height;
+          }
+        } catch (error) {
+          console.warn('Could not get image dimensions:', error);
+        }
+
+        slides.push({
+          slideNumber,
+          imagePath,
+          aspectRatio,
+          originalWidth: 1920, // Standard slide width
+          originalHeight: Math.round(1920 / aspectRatio)
+        });
+        
+        console.log(`Created slide ${slideNumber} from ${path.basename(imagePath)}`);
+      }
+
+      console.log(`Successfully created ${slides.length} slides using iLovePDF API`);
+      return slides;
+
+    } catch (error) {
+      console.error('Error in iLovePDF conversion:', error);
+      throw error;
+    }
   }
 
   private async renderSlidesComprehensive(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
@@ -91,27 +149,13 @@ export class PPTXProcessor {
             notes = slideData.notes;
           }
 
-          // Create visual recreation for interactive training
-          const visualRecreation = await this.visualEngine.recreateSlideVisually(
-            slideData,
-            slideImagePath,
-            slideNumber,
-            pptxStructure.dimensions,
-            settings
-          );
-
-          // Generate HTML content for the slide
-          const htmlContent = await this.visualEngine.generateHTMLSlide(visualRecreation);
-
           slides.push({
             slideNumber,
             imagePath: slideImagePath,
             notes,
             aspectRatio: pptxStructure.dimensions.aspectRatio,
             originalWidth: pptxStructure.dimensions.width,
-            originalHeight: pptxStructure.dimensions.height,
-            visualRecreation,
-            htmlContent
+            originalHeight: pptxStructure.dimensions.height
           });
         }
       }

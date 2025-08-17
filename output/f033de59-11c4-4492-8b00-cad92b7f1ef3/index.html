@@ -1,0 +1,789 @@
+
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Recording Session Guidelines - Interactive Training</title>
+        <style>
+          
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        overflow: hidden;
+      }
+
+      .visual-training-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+      }
+
+      .training-slide-wrapper {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .training-slide {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slide-container {
+        max-width: 90vw;
+        max-height: 80vh;
+        transform-origin: center;
+        position: relative;
+      }
+
+      .slide-element {
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+      }
+
+      .slide-element.text {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+
+      .slide-element.image {
+        overflow: hidden;
+      }
+
+      .slide-element.graphic {
+        border: 2px solid #ddd;
+        border-radius: 8px;
+      }
+
+      .slide-element.hover-effect:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        z-index: 100;
+        cursor: pointer;
+      }
+
+      .slide-element.click-reveal {
+        cursor: pointer;
+        opacity: 0.8;
+        transition: all 0.3s ease;
+      }
+
+      .slide-element.click-reveal:hover {
+        opacity: 1;
+      }
+
+      .slide-element.click-reveal.revealed {
+        background-color: rgba(255,255,0,0.2);
+        border: 2px solid #ffcc00;
+        animation: pulse 1s ease-in-out;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+      }
+
+      .navigation-controls {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: rgba(0,0,0,0.8);
+        padding: 12px 24px;
+        border-radius: 25px;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      }
+
+      .nav-btn {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+      }
+
+      .nav-btn:hover {
+        background: #45a049;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+      }
+
+      .nav-btn:disabled {
+        background: #cccccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .slide-counter {
+        color: white;
+        font-weight: bold;
+        min-width: 120px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .progress-indicator {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(0,0,0,0.1);
+        z-index: 1000;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #4CAF50, #45a049);
+        transition: width 0.5s ease;
+        box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        .slide-container {
+          transform: scale(0.8);
+        }
+        
+        .navigation-controls {
+          bottom: 10px;
+          padding: 8px 16px;
+        }
+        
+        .nav-btn {
+          padding: 8px 16px;
+          font-size: 12px;
+        }
+
+        .slide-counter {
+          font-size: 12px;
+          min-width: 100px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .slide-container {
+          transform: scale(0.6);
+        }
+
+        .navigation-controls {
+          gap: 15px;
+        }
+      }
+
+      /* Loading animation */
+      .loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+        font-size: 18px;
+      }
+
+      .spinner {
+        border: 4px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top: 4px solid white;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin-right: 15px;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    
+        </style>
+        <script src="scorm-api.js"></script>
+      </head>
+      <body>
+        <div class="visual-training-container">
+          <div class="training-slide-wrapper" data-slide="1" style="display: block">
+          
+      <div id="slide-1" class="training-slide" style="background-color: #ffffff;">
+        <div class="slide-container" style="position: relative; width: 960px; height: 540px; margin: 0 auto;">
+          
+        <div id="element-1-0" 
+             class="slide-element image  "
+             style="
+      position: absolute;
+      left: 420px;
+      top: 215px;
+      width: 102px;
+      height: 102px;
+      z-index: 1;
+      
+     background-image: undefined; background-size: contain; background-position: center; background-repeat: no-repeat; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); object-fit: contain;">
+          
+        </div>
+      
+        <div id="element-1-1" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 100px;
+      height: 50px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Recording session guidelines</div>
+        </div>
+      
+        <div id="element-1-2" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 100px;
+      height: 50px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Matt Léger, Principal Consultant eSkillz, Specialized Services</div>
+        </div>
+      
+        <div id="element-1-3" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 100px;
+      height: 50px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">May 3, 2024</div>
+        </div>
+      
+        </div>
+        
+        
+          <div class="navigation-controls">
+            <button class="nav-btn prev-btn" onclick="previousSlide()">Previous</button>
+            <span class="slide-counter">Slide 1</span>
+            <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+          </div>
+        
+        
+        <div class="progress-indicator">
+          <div class="progress-bar" style="width: 10%"></div>
+        </div>
+      </div>
+    
+        </div><div class="training-slide-wrapper" data-slide="2" style="display: none">
+          
+      <div id="slide-2" class="training-slide" style="background-color: #ffffff;">
+        <div class="slide-container" style="position: relative; width: 960px; height: 540px; margin: 0 auto;">
+          
+        <div id="element-2-0" 
+             class="slide-element image  "
+             style="
+      position: absolute;
+      left: 74px;
+      top: 0px;
+      width: 407px;
+      height: 383px;
+      z-index: 1;
+      
+     background-image: undefined; background-size: contain; background-position: center; background-repeat: no-repeat; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); object-fit: contain;">
+          
+        </div>
+      
+        <div id="element-2-1" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 569px;
+      top: 14px;
+      width: 321px;
+      height: 154px;
+      z-index: 3;
+      
+     font-size: 22; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Tips &amp; tricks for presenters</div>
+        </div>
+      
+        <div id="element-2-2" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 569px;
+      top: 167px;
+      width: 321px;
+      height: 335px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Relax and take your time. Speak naturally at a medium pace and volume. If you make a mistake or stutter, don’t worry about it. Just start again. Do as many takes as you like! If you have instructions for the editor, speak to the recording. We are here to support you! Let us know how we can help.</div>
+        </div>
+      
+        </div>
+        
+        
+          <div class="navigation-controls">
+            <button class="nav-btn prev-btn" onclick="previousSlide()">Previous</button>
+            <span class="slide-counter">Slide 2</span>
+            <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+          </div>
+        
+        
+        <div class="progress-indicator">
+          <div class="progress-bar" style="width: 20%"></div>
+        </div>
+      </div>
+    
+        </div><div class="training-slide-wrapper" data-slide="3" style="display: none">
+          
+      <div id="slide-3" class="training-slide" style="background-color: #ffffff;">
+        <div class="slide-container" style="position: relative; width: 960px; height: 540px; margin: 0 auto;">
+          
+        <div id="element-3-0" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 0px;
+      top: 0px;
+      width: 100px;
+      height: 50px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Next steps</div>
+        </div>
+      
+        <div id="element-3-1" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 331px;
+      top: 383px;
+      width: 158px;
+      height: 86px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Video editing, rendering, compression and sharing process</div>
+        </div>
+      
+        <div id="element-3-2" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 331px;
+      top: 347px;
+      width: 158px;
+      height: 36px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Editing</div>
+        </div>
+      
+        <div id="element-3-3" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 538px;
+      top: 383px;
+      width: 158px;
+      height: 86px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">This step gives you a chance to review the video and bring any final changes.</div>
+        </div>
+      
+        <div id="element-3-4" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 538px;
+      top: 347px;
+      width: 158px;
+      height: 36px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Review</div>
+        </div>
+      
+        <div id="element-3-5" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 746px;
+      top: 383px;
+      width: 158px;
+      height: 86px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: right; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">The final approval and wrap-up process.</div>
+        </div>
+      
+        <div id="element-3-6" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 746px;
+      top: 347px;
+      width: 158px;
+      height: 36px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: right; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Approval</div>
+        </div>
+      
+        <div id="element-3-7" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 123px;
+      top: 383px;
+      width: 158px;
+      height: 86px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">You are here! This is the live recording session.</div>
+        </div>
+      
+        <div id="element-3-8" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 123px;
+      top: 347px;
+      width: 158px;
+      height: 36px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Recording</div>
+        </div>
+      
+        </div>
+        
+        
+          <div class="navigation-controls">
+            <button class="nav-btn prev-btn" onclick="previousSlide()">Previous</button>
+            <span class="slide-counter">Slide 3</span>
+            <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+          </div>
+        
+        
+        <div class="progress-indicator">
+          <div class="progress-bar" style="width: 30%"></div>
+        </div>
+      </div>
+    
+        </div><div class="training-slide-wrapper" data-slide="4" style="display: none">
+          
+      <div id="slide-4" class="training-slide" style="background-color: #ffffff;">
+        <div class="slide-container" style="position: relative; width: 960px; height: 540px; margin: 0 auto;">
+          
+        <div id="element-4-0" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 90px;
+      top: 80px;
+      width: 674px;
+      height: 181px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">THANK YOU!</div>
+        </div>
+      
+        <div id="element-4-1" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 90px;
+      top: 270px;
+      width: 569px;
+      height: 102px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">Questions? Contact us at mveith@eSkillz.com</div>
+        </div>
+      
+        <div id="element-4-2" 
+             class="slide-element text  "
+             style="
+      position: absolute;
+      left: 90px;
+      top: 481px;
+      width: 355px;
+      height: 32px;
+      z-index: 3;
+      
+     font-size: 12; font-family: Arial; color: #000000; font-weight: normal; background-color: transparent; line-height: 1.4; text-align: left; padding: 8px; display: flex; align-items: center; justify-content: flex-start;">
+          <div class="text-content">May 3, 2024</div>
+        </div>
+      
+        </div>
+        
+        
+          <div class="navigation-controls">
+            <button class="nav-btn prev-btn" onclick="previousSlide()">Previous</button>
+            <span class="slide-counter">Slide 4</span>
+            <button class="nav-btn next-btn" onclick="nextSlide()">Next</button>
+          </div>
+        
+        
+        <div class="progress-indicator">
+          <div class="progress-bar" style="width: 40%"></div>
+        </div>
+      </div>
+    
+        </div>
+        </div>
+        
+        <script>
+          
+      let currentSlide = 1;
+      let totalSlides = 4;
+      let scormAPI = null;
+
+      function initializeTraining() {
+        console.log('Initializing interactive training...');
+        
+        // Initialize SCORM API
+        initializeSCORM();
+        
+        // Initialize slide counter
+        updateNavigation();
+        updateProgress();
+        
+        // Initialize click-to-reveal elements
+        initializeClickToReveal();
+        
+        // Track initial slide view
+        trackSlideView(1);
+      }
+
+      function initializeSCORM() {
+        try {
+          if (typeof SCORMapi !== 'undefined') {
+            scormAPI = SCORMapi;
+            scormAPI.LMSInitialize('');
+            scormAPI.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+            scormAPI.LMSCommit('');
+            console.log('SCORM initialized successfully');
+          }
+        } catch (error) {
+          console.warn('SCORM initialization failed:', error);
+        }
+      }
+
+      function initializeClickToReveal() {
+        const clickElements = document.querySelectorAll('.click-reveal');
+        clickElements.forEach(element => {
+          element.addEventListener('click', function() {
+            this.classList.toggle('revealed');
+            
+            // SCORM tracking for interaction
+            if (scormAPI) {
+              const timestamp = Date.now();
+              scormAPI.LMSSetValue('cmi.interactions.' + timestamp + '.id', this.id);
+              scormAPI.LMSSetValue('cmi.interactions.' + timestamp + '.type', 'other');
+              scormAPI.LMSSetValue('cmi.interactions.' + timestamp + '.result', 'correct');
+              scormAPI.LMSCommit('');
+            }
+          });
+        });
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides) {
+          showSlide(currentSlide + 1);
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlide > 1) {
+          showSlide(currentSlide - 1);
+        }
+      }
+
+      function showSlide(slideNumber) {
+        const slides = document.querySelectorAll('.training-slide-wrapper');
+        
+        // Hide current slide
+        if (slides[currentSlide - 1]) {
+          slides[currentSlide - 1].style.display = 'none';
+        }
+        
+        // Show target slide with animation
+        if (slides[slideNumber - 1]) {
+          slides[slideNumber - 1].style.display = 'block';
+          slides[slideNumber - 1].style.opacity = '0';
+          slides[slideNumber - 1].style.transform = 'translateX(100px)';
+          
+          setTimeout(() => {
+            slides[slideNumber - 1].style.transition = 'all 0.5s ease';
+            slides[slideNumber - 1].style.opacity = '1';
+            slides[slideNumber - 1].style.transform = 'translateX(0)';
+          }, 10);
+          
+          currentSlide = slideNumber;
+        }
+        
+        updateNavigation();
+        updateProgress();
+        trackSlideView(slideNumber);
+      }
+
+      function updateNavigation() {
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const counter = document.querySelector('.slide-counter');
+        
+        if (prevBtn) prevBtn.disabled = currentSlide === 1;
+        if (nextBtn) nextBtn.disabled = currentSlide === totalSlides;
+        if (counter) counter.textContent = `Slide ${currentSlide} of ${totalSlides}`;
+      }
+
+      function updateProgress() {
+        const progressBar = document.querySelector('.progress-bar');
+        if (progressBar) {
+          const progress = (currentSlide / totalSlides) * 100;
+          progressBar.style.width = progress + '%';
+        }
+      }
+
+      function trackSlideView(slideNumber) {
+        if (scormAPI) {
+          scormAPI.LMSSetValue('cmi.core.lesson_location', slideNumber.toString());
+          
+          // Calculate completion percentage
+          const completion = Math.round((slideNumber / totalSlides) * 100);
+          scormAPI.LMSSetValue('cmi.core.score.raw', completion.toString());
+          
+          // Mark as completed if last slide
+          if (slideNumber === totalSlides) {
+            scormAPI.LMSSetValue('cmi.core.lesson_status', 'completed');
+            scormAPI.LMSSetValue('cmi.core.score.raw', '100');
+            showCompletionMessage();
+          } else {
+            scormAPI.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+          }
+          
+          scormAPI.LMSCommit('');
+        }
+      }
+
+      function showCompletionMessage() {
+        setTimeout(() => {
+          const message = document.createElement('div');
+          message.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(76, 175, 80, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+          `;
+          message.textContent = 'Training Completed Successfully! 🎉';
+          document.body.appendChild(message);
+          
+          setTimeout(() => {
+            message.remove();
+          }, 3000);
+        }, 1000);
+      }
+
+      // Keyboard navigation
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          previousSlide();
+        }
+      });
+
+      // Touch/swipe support for mobile
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      document.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+
+      document.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      });
+
+      function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = touchStartX - touchEndX;
+        
+        if (Math.abs(diff) > swipeThreshold) {
+          if (diff > 0) {
+            nextSlide(); // Swipe left - next slide
+          } else {
+            previousSlide(); // Swipe right - previous slide
+          }
+        }
+      }
+
+      // Initialize when page loads
+      document.addEventListener('DOMContentLoaded', initializeTraining);
+
+      // Cleanup SCORM on page unload
+      window.addEventListener('beforeunload', function() {
+        if (scormAPI) {
+          scormAPI.LMSFinish('');
+        }
+      });
+    
+        </script>
+      </body>
+      </html>
+    
