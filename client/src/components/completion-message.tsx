@@ -106,7 +106,7 @@ export function CompletionMessage({ conversionId, selectedFile, onConversionComp
               className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold"
               data-testid="button-convert-another"
             >
-              Convert Another File
+              🔁 Convert Another File
             </Button>
           </div>
         </div>
