@@ -14,6 +14,8 @@ export default function Converter() {
     imageQuality: "high" as "high" | "standard",
     includeNotes: true,
     autoAdvance: false,
+    slideTiming: "manual" as "manual" | "30sec" | "1min" | "2min" | "5min",
+    mobileOptimization: "standard" as "standard" | "tablet" | "phone",
   });
 
   return (

@@ -7,6 +7,8 @@ interface ConversionSettingsProps {
     imageQuality: "high" | "standard";
     includeNotes: boolean;
     autoAdvance: boolean;
+    slideTiming: "manual" | "30sec" | "1min" | "2min" | "5min";
+    mobileOptimization: "standard" | "tablet" | "phone";
   };
   onSettingsChange: (settings: any) => void;
   "data-testid"?: string;
@@ -72,6 +74,68 @@ export function ConversionSettings({ settings, onSettingsChange, "data-testid": 
             onCheckedChange={(checked) => updateSetting('autoAdvance', checked)}
             data-testid="switch-auto-advance"
           />
+        </div>
+
+        {/* Slide Timing Control */}
+        <div className="flex items-center justify-between">
+          <div className="flex-1">
+            <label className="text-sm font-medium text-gray-700" data-testid="label-slide-timing">
+              Slide Timing Control
+            </label>
+            <p className="text-xs text-gray-500 mt-1">
+              Set automatic advance timing for each slide
+            </p>
+          </div>
+          <Select
+            value={settings.slideTiming}
+            onValueChange={(value: "manual" | "30sec" | "1min" | "2min" | "5min") => 
+              onSettingsChange({
+                ...settings, 
+                slideTiming: value
+              })
+            }
+          >
+            <SelectTrigger className="w-48" data-testid="select-slide-timing">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="manual">Manual (learner controls)</SelectItem>
+              <SelectItem value="30sec">30 seconds</SelectItem>
+              <SelectItem value="1min">1 minute</SelectItem>
+              <SelectItem value="2min">2 minutes</SelectItem>
+              <SelectItem value="5min">5 minutes</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Mobile Optimization Level */}
+        <div className="flex items-center justify-between">
+          <div className="flex-1">
+            <label className="text-sm font-medium text-gray-700" data-testid="label-mobile-optimization">
+              Mobile Optimization Level
+            </label>
+            <p className="text-xs text-gray-500 mt-1">
+              Enhanced viewing experience for mobile devices
+            </p>
+          </div>
+          <Select
+            value={settings.mobileOptimization}
+            onValueChange={(value: "standard" | "tablet" | "phone") => 
+              onSettingsChange({
+                ...settings, 
+                mobileOptimization: value
+              })
+            }
+          >
+            <SelectTrigger className="w-48" data-testid="select-mobile-optimization">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="standard">Standard</SelectItem>
+              <SelectItem value="tablet">Tablet Optimized</SelectItem>
+              <SelectItem value="phone">Phone Optimized</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
     </div>

@@ -27,6 +27,8 @@ export const conversionSettingsSchema = z.object({
   imageQuality: z.enum(["high", "medium", "low"]).default("medium"),
   includeNotes: z.boolean().default(true),
   autoAdvance: z.boolean().default(false),
+  slideTiming: z.enum(["manual", "30sec", "1min", "2min", "5min"]).default("manual"),
+  mobileOptimization: z.enum(["standard", "tablet", "phone"]).default("standard"),
 });
 
 export type ConversionSettings = z.infer<typeof conversionSettingsSchema>;
