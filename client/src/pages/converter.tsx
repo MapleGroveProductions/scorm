@@ -13,8 +13,7 @@ export default function Converter() {
   const [settings, setSettings] = useState({
     imageQuality: "high" as "high" | "standard",
     includeNotes: true,
-    autoAdvance: false,
-    slideTiming: "manual" as "manual" | "30sec" | "1min" | "2min" | "5min",
+    autoAdvance: "manual" as "manual" | "5sec" | "10sec" | "15sec" | "30sec",
     mobileOptimization: "standard" as "standard" | "tablet" | "phone",
   });
 

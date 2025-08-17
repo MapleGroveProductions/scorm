@@ -6,8 +6,7 @@ interface ConversionSettingsProps {
   settings: {
     imageQuality: "high" | "standard";
     includeNotes: boolean;
-    autoAdvance: boolean;
-    slideTiming: "manual" | "30sec" | "1min" | "2min" | "5min";
+    autoAdvance: "manual" | "5sec" | "10sec" | "15sec" | "30sec";
     mobileOptimization: "standard" | "tablet" | "phone";
   };
   onSettingsChange: (settings: any) => void;
@@ -66,68 +65,40 @@ export function ConversionSettings({ settings, onSettingsChange, "data-testid": 
 
         <div className="flex items-center justify-between">
           <div>
-            <Label className="text-sm font-medium text-gray-900">Auto-advance Slides</Label>
-            <p className="text-xs text-gray-600">Automatically advance after timing</p>
-          </div>
-          <Switch 
-            checked={settings.autoAdvance} 
-            onCheckedChange={(checked) => updateSetting('autoAdvance', checked)}
-            data-testid="switch-auto-advance"
-          />
-        </div>
-
-        {/* Slide Timing Control */}
-        <div className="flex items-center justify-between">
-          <div className="flex-1">
-            <label className="text-sm font-medium text-gray-700" data-testid="label-slide-timing">
-              Slide Timing Control
-            </label>
-            <p className="text-xs text-gray-500 mt-1">
-              Set automatic advance timing for each slide
-            </p>
+            <Label className="text-sm font-medium text-gray-900">Auto-Advance Slides</Label>
+            <p className="text-xs text-gray-600">Automatically advance to next slide after set time</p>
           </div>
           <Select
-            value={settings.slideTiming}
-            onValueChange={(value: "manual" | "30sec" | "1min" | "2min" | "5min") => 
-              onSettingsChange({
-                ...settings, 
-                slideTiming: value
-              })
+            value={settings.autoAdvance}
+            onValueChange={(value: "manual" | "5sec" | "10sec" | "15sec" | "30sec") => 
+              updateSetting('autoAdvance', value)
             }
           >
-            <SelectTrigger className="w-48" data-testid="select-slide-timing">
+            <SelectTrigger className="w-44" data-testid="select-auto-advance">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="manual">Manual (learner controls)</SelectItem>
+              <SelectItem value="manual">Manual (Off)</SelectItem>
+              <SelectItem value="5sec">5 seconds</SelectItem>
+              <SelectItem value="10sec">10 seconds</SelectItem>
+              <SelectItem value="15sec">15 seconds</SelectItem>
               <SelectItem value="30sec">30 seconds</SelectItem>
-              <SelectItem value="1min">1 minute</SelectItem>
-              <SelectItem value="2min">2 minutes</SelectItem>
-              <SelectItem value="5min">5 minutes</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
-        {/* Mobile Optimization Level */}
         <div className="flex items-center justify-between">
-          <div className="flex-1">
-            <label className="text-sm font-medium text-gray-700" data-testid="label-mobile-optimization">
-              Mobile Optimization Level
-            </label>
-            <p className="text-xs text-gray-500 mt-1">
-              Enhanced viewing experience for mobile devices
-            </p>
+          <div>
+            <Label className="text-sm font-medium text-gray-900">Mobile Optimization Level</Label>
+            <p className="text-xs text-gray-600">Enhanced viewing experience for mobile devices</p>
           </div>
           <Select
             value={settings.mobileOptimization}
             onValueChange={(value: "standard" | "tablet" | "phone") => 
-              onSettingsChange({
-                ...settings, 
-                mobileOptimization: value
-              })
+              updateSetting('mobileOptimization', value)
             }
           >
-            <SelectTrigger className="w-48" data-testid="select-mobile-optimization">
+            <SelectTrigger className="w-44" data-testid="select-mobile-optimization">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
