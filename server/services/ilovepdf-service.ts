@@ -96,9 +96,15 @@ export class ILovePDFService {
     const uploadResponse = await this.uploadFile(task, pptxPath);
     console.log('✅ File uploaded successfully');
     
-    // Process the conversion
+    // Process the conversion with uploaded file reference
     console.log('⚙️ Processing PPTX → PDF conversion...');
-    await this.processTask(task);
+    await this.processTask(task, {
+      tool: 'officepdf',
+      files: [{
+        server_filename: uploadResponse.server_filename,
+        filename: path.basename(pptxPath)
+      }]
+    });
     console.log('✅ Conversion completed');
     
     // Download the PDF
@@ -125,6 +131,11 @@ export class ILovePDFService {
     // Process the conversion with high quality settings
     console.log('⚙️ Processing PDF → JPG conversion with high quality...');
     await this.processTask(task, {
+      tool: 'pdfjpg',
+      files: [{
+        server_filename: uploadResponse.server_filename,
+        filename: path.basename(pdfPath)
+      }],
       pdfjpg_mode: 'pages',
       quality: 'high'
     });
@@ -150,9 +161,10 @@ export class ILovePDFService {
     const token = await this.getAuthToken();
     
     const response = await fetch(`${this.baseUrl}/start/${tool}`, {
-      method: 'GET',
+      method: 'POST',
       headers: {
-        'Authorization': `Bearer ${token}`
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
       }
     });
 
@@ -246,6 +258,11 @@ export class ILovePDFService {
       const formHeaders = form.getHeaders();
       console.log(`📄 FormData headers:`, formHeaders);
       console.log(`📏 Content-Length:`, formHeaders['content-length'] || 'Not set');
+      
+      // Log FormData boundary for debugging
+      const boundary = formHeaders['content-type']?.match(/boundary=(.+)/)?.[1];
+      console.log(`🔖 FormData boundary:`, boundary);
+      
     } catch (error) {
       console.error('❌ FormData headers error:', error);
     }
