@@ -206,20 +206,38 @@ export function ProcessStatus({
         <div className="w-64 bg-blue-50 border border-blue-200 rounded-lg p-4">
           <h4 className="text-sm font-semibold text-blue-900 mb-3 flex items-center gap-2">
             <div className="w-4 h-4 text-blue-600">📦</div>
-            SCORM Package Info
+            SCORM 1.2 Package Info
           </h4>
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-blue-700">Version:</span>
-              <span className="font-medium text-blue-900">1.2</span>
+              <span className="text-blue-700">Slide Quality:</span>
+              <span className="font-medium text-blue-900">
+                {settings.imageQuality === 'high' ? 'High Quality (300 DPI)' : 'Standard Quality (200 DPI)'}
+              </span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-blue-700">Completion Tracking:</span>
-              <span className="font-medium text-secondary">✓ Enabled</span>
+              <span className="text-blue-700">Include Slide Notes:</span>
+              <span className="font-medium text-secondary">
+                {settings.includeNotes ? '✓ Yes' : '✗ No'}
+              </span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-blue-700">Progress Tracking:</span>
-              <span className="font-medium text-secondary">✓ Enabled</span>
+              <span className="text-blue-700">Auto-Advance Slides:</span>
+              <span className="font-medium text-blue-900">
+                {settings.autoAdvance === 'manual' ? 'Manual (Off)' :
+                 settings.autoAdvance === '5sec' ? '5 seconds' :
+                 settings.autoAdvance === '10sec' ? '10 seconds' :
+                 settings.autoAdvance === '15sec' ? '15 seconds' :
+                 settings.autoAdvance === '30sec' ? '30 seconds' : 'Manual (Off)'}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-blue-700">Mobile Optimization:</span>
+              <span className="font-medium text-blue-900">
+                {settings.mobileOptimization === 'standard' ? 'Standard' :
+                 settings.mobileOptimization === 'tablet' ? 'Tablet Optimized' :
+                 settings.mobileOptimization === 'phone' ? 'Phone Optimized' : 'Standard'}
+              </span>
             </div>
             <div className="flex items-center justify-between text-xs">
               <span className="text-blue-700">LMS Compatibility:</span>
