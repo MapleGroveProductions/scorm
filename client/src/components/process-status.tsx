@@ -206,7 +206,7 @@ export function ProcessStatus({
         <div className="w-64 bg-blue-50 border border-blue-200 rounded-lg p-4">
           <h4 className="text-sm font-semibold text-blue-900 mb-3 flex items-center gap-2">
             <div className="w-4 h-4 text-blue-600">📦</div>
-            SCORM 1.2 Package Info
+            SCORM Package Info
           </h4>
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
