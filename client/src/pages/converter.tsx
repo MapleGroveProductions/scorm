@@ -101,10 +101,10 @@ export default function Converter() {
               ))}
             </div>
 
-            <div className="mt-4 p-3 bg-green-50 rounded-lg border border-green-200">
+            <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
               <div className="flex items-center space-x-2">
-                <Info className="w-4 h-4 text-secondary" />
-                <p className="text-xs text-green-800">SCORM 1.2 ensures universal compatibility across all major LMS platforms</p>
+                <Info className="w-4 h-4 text-blue-600" />
+                <p className="text-xs text-blue-800">SCORM 1.2 ensures universal compatibility across all major LMS platforms</p>
               </div>
             </div>
           </div>

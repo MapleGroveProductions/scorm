@@ -212,13 +212,13 @@ export function ProcessStatus({
             <div className="flex items-center justify-between text-xs">
               <span className="text-blue-700">Slide Quality:</span>
               <span className="font-medium text-blue-900">
-                {settings.imageQuality === 'high' ? 'High Quality (300 DPI)' : 'Standard Quality (200 DPI)'}
+                {settings.imageQuality === 'high' ? 'High' : 'Standard'}
               </span>
             </div>
             <div className="flex items-center justify-between text-xs">
               <span className="text-blue-700">Include Slide Notes:</span>
-              <span className="font-medium text-secondary">
-                {settings.includeNotes ? '✓ Yes' : '✗ No'}
+              <span className="font-medium text-blue-900">
+                {settings.includeNotes ? 'Yes' : 'No'}
               </span>
             </div>
             <div className="flex items-center justify-between text-xs">
@@ -241,7 +241,7 @@ export function ProcessStatus({
             </div>
             <div className="flex items-center justify-between text-xs">
               <span className="text-blue-700">LMS Compatibility:</span>
-              <span className="font-medium text-secondary">✓ Universal</span>
+              <span className="font-medium text-blue-900">Universal</span>
             </div>
           </div>
         </div>
