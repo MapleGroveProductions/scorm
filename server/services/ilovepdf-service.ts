@@ -196,10 +196,16 @@ export class ILovePDFService {
     console.log(`🔧 Creating FormData...`);
     const form = new FormData();
     form.append('task', task.task);
+    
+    // Ensure proper file extension and content type for iLovePDF
+    const properFileName = fileName.endsWith('.pptx') ? fileName : `${fileName}.pptx`;
+    
     form.append('file', fs.createReadStream(filePath), {
-      filename: fileName,
+      filename: properFileName,
       contentType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
     });
+    
+    console.log(`📁 Uploading file: ${properFileName}`);
 
     console.log(`📡 Making upload request with headers:`, {
       'Authorization': `Bearer ${token.substring(0, 20)}...`,

@@ -116,13 +116,22 @@ async function processConversion(conversionId: string, filePath: string, setting
     if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir, { recursive: true });
     if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
 
+    // Copy file with proper .pptx extension for iLovePDF
+    const conversionRecord = await storage.getConversion(conversionId);
+    const originalName = conversionRecord?.fileName || 'presentation.pptx';
+    const properFileName = originalName.endsWith('.pptx') ? originalName : `${originalName}.pptx`;
+    const pptxFilePath = path.join(tempDir, properFileName);
+    
+    console.log(`📁 Copying file with proper extension: ${path.basename(filePath)} → ${properFileName}`);
+    fs.copyFileSync(filePath, pptxFilePath);
+
     // Process PowerPoint file
     const processor = new PPTXProcessor(tempDir);
     
     // Update progress
     await storage.updateConversion(conversionId, { progress: 25 });
     
-    const slides = await processor.processPPTX(filePath, settings);
+    const slides = await processor.processPPTX(pptxFilePath, settings);
     
     if (slides.length === 0) {
       throw new Error('No slides found in PowerPoint file');
