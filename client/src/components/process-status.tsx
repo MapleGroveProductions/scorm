@@ -210,6 +210,10 @@ export function ProcessStatus({
           </h4>
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
+              <span className="text-blue-700">Version:</span>
+              <span className="font-medium text-blue-900">SCORM 1.2</span>
+            </div>
+            <div className="flex items-center justify-between text-xs">
               <span className="text-blue-700">Slide Quality:</span>
               <span className="font-medium text-blue-900">
                 {settings.imageQuality === 'high' ? 'High' : 'Standard'}
