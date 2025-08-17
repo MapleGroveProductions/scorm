@@ -2,8 +2,8 @@ import { useState } from "react";
 import { UploadArea } from "@/components/upload-area";
 import { ConversionSettings } from "@/components/conversion-settings";
 import { ProcessStatus } from "@/components/process-status";
-import { DownloadSection } from "@/components/download-section";
 import { ProgressBanner } from "@/components/progress-banner";
+import { CompletionMessage } from "@/components/completion-message";
 import { ArrowLeftRight, Shield, Info, Code, Smartphone, Globe, TrendingUp } from "lucide-react";
 
 export default function Converter() {
@@ -61,19 +61,13 @@ export default function Converter() {
           {/* Right Column - Status and Compatibility */}
           <div className="space-y-6">
             {/* Always show process status when not converting */}
-            {!conversionId ? (
+            {!conversionId && (
               <ProcessStatus 
                 selectedFile={selectedFile}
                 settings={settings}
                 conversionId={conversionId}
                 onConversionStart={setConversionId}
                 data-testid="process-status"
-              />
-            ) : (
-              /* Show download section when converting or completed */
-              <DownloadSection 
-                conversionId={conversionId}
-                data-testid="download-section"
               />
             )}
 
@@ -139,12 +133,7 @@ export default function Converter() {
           </div>
         </div>
 
-        {/* Download Section */}
-        {conversionId && (
-          <div className="mt-8">
-            <DownloadSection conversionId={conversionId} data-testid="download-section" />
-          </div>
-        )}
+
 
         {/* Technical Specifications */}
         <div className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
@@ -184,6 +173,9 @@ export default function Converter() {
             </div>
           </div>
         </div>
+
+        {/* Completion Message - Shows in main content area when done */}
+        {conversionId && <CompletionMessage conversionId={conversionId} selectedFile={selectedFile} />}
       </main>
 
       {/* Footer */}

@@ -24,7 +24,7 @@ export function ProgressBanner({ conversionId, selectedFile }: ProgressBannerPro
     enabled: !!conversionId
   });
 
-  // Don't show banner if conversion is completed
+  // Don't show banner if conversion is completed - let CompletionMessage handle it
   if (conversion?.status === 'completed') {
     return null;
   }
