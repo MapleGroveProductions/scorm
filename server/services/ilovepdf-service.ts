@@ -184,12 +184,34 @@ export class ILovePDFService {
     const fileName = path.basename(filePath);
     const fileSize = fileStats.size;
     
+    if (fileSize === 0) {
+      throw new Error(`File is empty: ${filePath}`);
+    }
+    
     console.log(`📄 File Details:`, {
       fileName,
       fileSize: `${(fileSize / 1024 / 1024).toFixed(2)} MB`,
       filePath,
-      exists: fs.existsSync(filePath)
+      exists: fs.existsSync(filePath),
+      isValidSize: fileSize > 0
     });
+    
+    // Read file content to validate it's not corrupted
+    try {
+      const fileBuffer = fs.readFileSync(filePath);
+      console.log(`📊 File buffer validation:`, {
+        bufferSize: fileBuffer.length,
+        isValidBuffer: Buffer.isBuffer(fileBuffer),
+        firstBytes: fileBuffer.slice(0, 10).toString('hex')
+      });
+      
+      if (fileBuffer.length === 0) {
+        throw new Error('File buffer is empty');
+      }
+    } catch (error) {
+      console.error('❌ File reading error:', error);
+      throw new Error(`Cannot read file: ${error}`);
+    }
     
     const token = await this.getAuthToken();
     
@@ -200,17 +222,14 @@ export class ILovePDFService {
     // Ensure proper file extension and content type for iLovePDF
     const properFileName = fileName.endsWith('.pptx') ? fileName : `${fileName}.pptx`;
     
-    form.append('file', fs.createReadStream(filePath), {
+    // Use file stream for upload
+    const fileStream = fs.createReadStream(filePath);
+    form.append('file', fileStream, {
       filename: properFileName,
       contentType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
     });
     
-    console.log(`📁 Uploading file: ${properFileName}`);
-
-    console.log(`📡 Making upload request with headers:`, {
-      'Authorization': `Bearer ${token.substring(0, 20)}...`,
-      ...form.getHeaders()
-    });
+    console.log(`📁 Uploading file: ${properFileName} (${fileSize} bytes)`);
 
     const response = await fetch(`https://${task.server}/v1/upload`, {
       method: 'POST',
