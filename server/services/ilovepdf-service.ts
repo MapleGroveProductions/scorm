@@ -16,10 +16,12 @@ export class ILovePDFService {
   private authToken: string | null = null;
 
   constructor(apiKey: string) {
-    // Parse the combined key format: public_key + secret_key
-    const keys = apiKey.split('\n\n');
-    this.publicKey = keys[0] || apiKey;
-    this.secretKey = keys[1] || '';
+    // Use environment variables for proper key separation
+    this.publicKey = process.env.ILOVEPDF_PUBLIC_KEY || apiKey;
+    this.secretKey = process.env.ILOVEPDF_SECRET_KEY || '';
+    
+    console.log(`🔑 iLovePDF configured with public key: ${this.publicKey ? 'Yes' : 'No'}`);
+    console.log(`🔑 iLovePDF configured with secret key: ${this.secretKey ? 'Yes' : 'No'}`);
   }
 
   private async getAuthToken(): Promise<string> {
@@ -51,7 +53,7 @@ export class ILovePDFService {
     const data: any = await response.json();
     this.authToken = data.token;
     console.log('✅ Authentication successful, token obtained');
-    return this.authToken;
+    return this.authToken!;
   }
 
   async convertPowerPointToImages(pptxPath: string, outputDir: string): Promise<string[]> {
@@ -59,8 +61,8 @@ export class ILovePDFService {
     console.log(`📁 Input file: ${pptxPath}`);
     console.log(`📂 Output directory: ${outputDir}`);
 
-    if (!this.apiKey) {
-      throw new Error('iLovePDF API key is required');
+    if (!this.publicKey) {
+      throw new Error('iLovePDF public key is required');
     }
 
     try {
