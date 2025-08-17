@@ -32,7 +32,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 30px;
+            padding: 15px 20px;
             background: white;
             border-bottom: 1px solid #e9ecef;
             flex-shrink: 0;
@@ -72,18 +72,26 @@
         
         .controls {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             gap: 15px;
-            padding: 20px 30px;
+            padding: 20px 20px;
             background: white;
             border-top: 1px solid #e9ecef;
             flex-shrink: 0;
+            position: relative;
         }
         
         .nav-buttons {
             display: flex;
             gap: 15px;
+        }
+        
+        .menu-container {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
         }
         
         .nav-btn {
@@ -349,7 +357,7 @@
             .progress-section {
                 flex-direction: column;
                 gap: 10px;
-                padding: 10px 15px;
+                padding: 10px 10px;
             }
             
             .progress-left {
@@ -369,10 +377,16 @@
             }
             
             .controls {
-                padding: 15px 20px;
+                padding: 15px 10px;
                 gap: 10px;
                 flex-direction: column;
                 align-items: center;
+            }
+            
+            .menu-container {
+                position: static;
+                transform: none;
+                margin-top: 10px;
             }
             
             .nav-btn {
@@ -516,21 +530,25 @@
                 this.notesContent = document.getElementById('notesContent');
                 this.completionBadge = document.getElementById('completionBadge');
                 
-                // Add event listeners
-                this.prevBtn.addEventListener('click', () => this.previousSlide());
-                this.nextBtn.addEventListener('click', () => this.nextSlide());
+                // Add debouncing for navigation buttons
+                this.isNavigating = false;
+                this.navigationCooldown = 300; // 300ms debounce
+                
+                // Add event listeners with debouncing
+                this.prevBtn.addEventListener('click', () => this.debouncedPreviousSlide());
+                this.nextBtn.addEventListener('click', () => this.debouncedNextSlide());
                 
                 // Hamburger menu setup
                 this.hamburgerBtn = document.getElementById('hamburgerBtn');
                 this.dropdownMenu = document.getElementById('dropdownMenu');
                 this.setupHamburgerMenu();
                 
-                // Keyboard navigation
+                // Keyboard navigation with debouncing
                 document.addEventListener('keydown', (e) => {
                     if (e.key === 'ArrowLeft' && !this.prevBtn.disabled) {
-                        this.previousSlide();
+                        this.debouncedPreviousSlide();
                     } else if (e.key === 'ArrowRight' && !this.nextBtn.disabled) {
-                        this.nextSlide();
+                        this.debouncedNextSlide();
                     }
                 });
                 
@@ -561,29 +579,60 @@
             }
             
             nextSlide() {
-                if (this.currentSlide < this.totalSlides) {
+                if (this.currentSlide < this.totalSlides && !this.isNavigating) {
+                    this.isNavigating = true;
                     this.currentSlide++;
                     this.updateDisplay();
                     this.updateProgress();
                     this.updateSCORM();
                     
-                    // Auto-advance logic
-                    if (this.settings.autoAdvance && this.currentSlide < this.totalSlides) {
-                        setTimeout(() => {
-                            if (this.currentSlide < this.totalSlides) {
-                                this.nextSlide();
-                            }
-                        }, 5000); // 5 second auto-advance
+                    // Reset navigation lock after cooldown
+                    setTimeout(() => {
+                        this.isNavigating = false;
+                    }, this.navigationCooldown);
+                    
+                    // Auto-advance logic - only advance if explicitly enabled and not manual
+                    if (this.settings.autoAdvance && this.settings.autoAdvance !== 'manual' && this.currentSlide < this.totalSlides) {
+                        const advanceTime = {
+                            '5sec': 5000,
+                            '10sec': 10000,
+                            '15sec': 15000,
+                            '30sec': 30000
+                        }[this.settings.autoAdvance];
+                        
+                        if (advanceTime) {
+                            setTimeout(() => {
+                                if (this.currentSlide < this.totalSlides && this.settings.autoAdvance !== 'manual') {
+                                    this.nextSlide();
+                                }
+                            }, advanceTime);
+                        }
                     }
                 }
             }
             
+            debouncedPreviousSlide() {
+                if (this.isNavigating) return;
+                this.previousSlide();
+            }
+            
+            debouncedNextSlide() {
+                if (this.isNavigating) return;
+                this.nextSlide();
+            }
+            
             previousSlide() {
-                if (this.currentSlide > 1) {
+                if (this.currentSlide > 1 && !this.isNavigating) {
+                    this.isNavigating = true;
                     this.currentSlide--;
                     this.updateDisplay();
                     this.updateProgress();
                     this.updateSCORM();
+                    
+                    // Reset navigation lock after cooldown
+                    setTimeout(() => {
+                        this.isNavigating = false;
+                    }, this.navigationCooldown);
                 }
             }
             
