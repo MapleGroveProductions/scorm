@@ -145,7 +145,7 @@ export default function Converter() {
         </div>
 
         {/* Technical Specifications */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
           <h3 className="text-lg font-semibold text-gray-900 mb-6 text-center">Technical Specifications</h3>
           
           <div className="flex justify-center items-center flex-wrap gap-4 md:gap-6">
@@ -195,7 +195,7 @@ export default function Converter() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 py-6 mt-8">
+      <footer className="bg-white border-t border-gray-200 py-6">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-sm text-gray-600">
             Powered by iLovePDF API • SCORM 1.2 Compliant • Universal LMS Compatibility
