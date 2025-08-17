@@ -10,12 +10,16 @@ export interface ILovePDFTask {
 }
 
 export class ILovePDFService {
-  private apiKey: string;
+  private publicKey: string;
+  private secretKey: string;
   private baseUrl = 'https://api.ilovepdf.com/v1';
   private authToken: string | null = null;
 
   constructor(apiKey: string) {
-    this.apiKey = apiKey;
+    // Parse the combined key format: public_key + secret_key
+    const keys = apiKey.split('\n\n');
+    this.publicKey = keys[0] || apiKey;
+    this.secretKey = keys[1] || '';
   }
 
   private async getAuthToken(): Promise<string> {
@@ -24,15 +28,19 @@ export class ILovePDFService {
     }
 
     console.log('🔐 Getting authentication token...');
+    console.log(`🔑 Using public key: ${this.publicKey.substring(0, 20)}...`);
+    
     const response = await fetch(`${this.baseUrl}/auth`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        public_key: this.apiKey
+        public_key: this.publicKey
       })
     });
+
+    console.log(`📡 Auth Response Status: ${response.status}`);
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -42,7 +50,7 @@ export class ILovePDFService {
 
     const data: any = await response.json();
     this.authToken = data.token;
-    console.log('✅ Authentication successful');
+    console.log('✅ Authentication successful, token obtained');
     return this.authToken;
   }
 
@@ -315,27 +323,18 @@ export class ILovePDFService {
     try {
       console.log('🔍 Testing iLovePDF API connectivity...');
       console.log(`🌐 API Base URL: ${this.baseUrl}`);
-      console.log(`🔑 Public Key Present: ${this.apiKey ? 'Yes' : 'No'}`);
-      console.log(`🔑 Public Key Preview: ${this.apiKey ? this.apiKey.substring(0, 10) + '...' : 'None'}`);
+      console.log(`🔑 Public Key Present: ${this.publicKey ? 'Yes' : 'No'}`);
+      console.log(`🔑 Secret Key Present: ${this.secretKey ? 'Yes' : 'No'}`);
       
-      // Try a simple API call to check authentication
-      const response = await fetch(`${this.baseUrl}/start/officepdf`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          public_key: this.apiKey
-        })
-      });
-
-      console.log(`📡 Test Response Status: ${response.status}`);
-      const responseText = await response.text();
-      console.log(`📡 Test Response Body:`, responseText);
-
-      const isOk = response.ok;
-      console.log(`📊 API Status: ${isOk ? '✅ Ready' : '❌ Error'}`);
-      return isOk;
+      // Test authentication
+      const token = await this.getAuthToken();
+      console.log(`✅ Authentication test successful`);
+      
+      // Test starting a task
+      const task = await this.startTask('officepdf');
+      console.log(`✅ Task creation test successful`);
+      
+      return true;
     } catch (error: any) {
       console.error('❌ API connectivity test failed:', error?.message);
       return false;
