@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import * as FormData from 'form-data';
+import FormData from 'form-data';
 import fetch from 'node-fetch';
 import * as JSZip from 'jszip';
 
@@ -175,11 +175,36 @@ export class ILovePDFService {
   private async uploadFile(task: ILovePDFTask, filePath: string): Promise<any> {
     console.log(`📤 Uploading file to: https://${task.server}/v1/upload`);
     
+    // Validate file exists and get details
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`File not found: ${filePath}`);
+    }
+    
+    const fileStats = fs.statSync(filePath);
+    const fileName = path.basename(filePath);
+    const fileSize = fileStats.size;
+    
+    console.log(`📄 File Details:`, {
+      fileName,
+      fileSize: `${(fileSize / 1024 / 1024).toFixed(2)} MB`,
+      filePath,
+      exists: fs.existsSync(filePath)
+    });
+    
     const token = await this.getAuthToken();
     
+    console.log(`🔧 Creating FormData...`);
     const form = new FormData();
     form.append('task', task.task);
-    form.append('file', fs.createReadStream(filePath));
+    form.append('file', fs.createReadStream(filePath), {
+      filename: fileName,
+      contentType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    });
+
+    console.log(`📡 Making upload request with headers:`, {
+      'Authorization': `Bearer ${token.substring(0, 20)}...`,
+      ...form.getHeaders()
+    });
 
     const response = await fetch(`https://${task.server}/v1/upload`, {
       method: 'POST',
@@ -194,7 +219,7 @@ export class ILovePDFService {
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error(`❌ Upload Error:`, errorText);
+      console.error(`❌ Upload Error Response:`, errorText);
       throw new Error(`Failed to upload file: ${response.status} ${errorText}`);
     }
 
