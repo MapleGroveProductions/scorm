@@ -46,12 +46,6 @@ export default function Converter() {
         
         {/* Step 1: Upload PowerPoint File */}
         <div className="mb-8">
-          <div className="flex items-center mb-4">
-            <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
-              1
-            </div>
-            <h2 className="text-xl font-semibold text-gray-900">Upload PowerPoint File</h2>
-          </div>
           <UploadArea 
             selectedFile={selectedFile} 
             onFileSelect={setSelectedFile}
@@ -62,12 +56,6 @@ export default function Converter() {
         {/* Step 2: Conversion Settings */}
         {selectedFile && (
           <div className="mb-8">
-            <div className="flex items-center mb-4">
-              <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
-                2
-              </div>
-              <h2 className="text-xl font-semibold text-gray-900">Conversion Settings</h2>
-            </div>
             <ConversionSettings 
               settings={settings} 
               onSettingsChange={setSettings}
@@ -77,25 +65,15 @@ export default function Converter() {
         )}
 
         {/* Step 3: Process Status / Start Conversion */}
-        {selectedFile && (
+        {selectedFile && !conversionId && (
           <div className="mb-8">
-            <div className="flex items-center mb-4">
-              <div className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
-                3
-              </div>
-              <h2 className="text-xl font-semibold text-gray-900">
-                {conversionId ? 'Conversion Progress' : 'Start Conversion'}
-              </h2>
-            </div>
-            {!conversionId && (
-              <ProcessStatus 
-                selectedFile={selectedFile}
-                settings={settings}
-                conversionId={conversionId}
-                onConversionStart={setConversionId}
-                data-testid="process-status"
-              />
-            )}
+            <ProcessStatus 
+              selectedFile={selectedFile}
+              settings={settings}
+              conversionId={conversionId}
+              onConversionStart={setConversionId}
+              data-testid="process-status"
+            />
           </div>
         )}
 

@@ -44,10 +44,10 @@ export function CompletionMessage({ conversionId, selectedFile }: CompletionMess
 
         {/* Success Message */}
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
-          SCORM Package Ready!
+          Conversion Complete!
         </h2>
         <p className="text-gray-600 mb-6">
-          Your PowerPoint presentation has been successfully converted to a SCORM 1.2 compliant learning package.
+          Your SCORM package is ready for download and LMS upload
         </p>
 
         {/* Package Details */}

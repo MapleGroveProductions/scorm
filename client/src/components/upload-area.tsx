@@ -61,8 +61,13 @@ export function UploadArea({ selectedFile, onFileSelect, "data-testid": testId }
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-testid={testId}>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-lg font-semibold text-gray-900">Upload PowerPoint File</h2>
-          <p className="text-sm text-gray-600 mt-1">Convert your .pptx presentation to SCORM 1.2 package</p>
+          <div className="flex items-center space-x-2">
+            <div className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">
+              1
+            </div>
+            <h2 className="text-lg font-semibold text-gray-900">Upload PowerPoint File</h2>
+          </div>
+          <p className="text-sm text-gray-600 mt-1 ml-8">Convert your .pptx presentation to SCORM 1.2 package</p>
         </div>
         <div className="flex items-center space-x-2 text-sm text-gray-500">
           <div className="w-4 h-4 text-secondary">🛡️</div>

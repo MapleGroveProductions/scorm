@@ -150,7 +150,12 @@ export function ProcessStatus({
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-testid={testId}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">Process Status</h3>
+        <div className="flex items-center space-x-2">
+          <div className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">
+            3
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900">Start Conversion</h3>
+        </div>
         {conversion && (
           <span className="text-sm text-gray-600 font-medium">
             {conversion.status === 'completed' ? '100%' : `${Math.round(currentProgress)}%`}
