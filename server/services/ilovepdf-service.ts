@@ -177,7 +177,7 @@ export class ILovePDFService {
     
     const token = await this.getAuthToken();
     
-    const form = new (FormData as any)();
+    const form = new FormData();
     form.append('task', task.task);
     form.append('file', fs.createReadStream(filePath));
 

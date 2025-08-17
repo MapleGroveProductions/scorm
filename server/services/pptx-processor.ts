@@ -32,40 +32,43 @@ export class PPTXProcessor {
     }
   }
 
-  async processPPTX(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
-    console.log('Starting PowerPoint processing with iLovePDF API...');
+  async processPPTX(filePath: string, conversionId: string): Promise<void> {
+    console.log('🚀 Starting PowerPoint processing with iLovePDF API ONLY');
     
-    // Method 1: Try iLovePDF API conversion (preferred)
-    if (process.env.ILOVEPDF_API_KEY) {
-      try {
-        console.log('Using iLovePDF API for conversion...');
-        return await this.convertWithILovePDF(filePath, settings);
-      } catch (error: any) {
-        console.error('iLovePDF API conversion failed:', error?.message);
-        console.log('Falling back to local methods...');
-      }
-    } else {
-      console.log('iLovePDF API key not available, using local methods...');
+    this.updateProgress(conversionId, 'processing', 'Converting PowerPoint with iLovePDF API...');
+    
+    // Use ONLY iLovePDF API - no fallbacks allowed
+    if (!process.env.ILOVEPDF_PUBLIC_KEY || !process.env.ILOVEPDF_SECRET_KEY) {
+      const errorMsg = 'iLovePDF API credentials not configured. Please add ILOVEPDF_PUBLIC_KEY and ILOVEPDF_SECRET_KEY.';
+      this.updateProgress(conversionId, 'error', errorMsg);
+      throw new Error(errorMsg);
     }
 
-    // Method 2: Try LibreOffice conversion if available
     try {
-      const libreOfficeSlides = await this.convertWithLibreOffice(filePath, settings);
-      if (libreOfficeSlides.length > 0) {
-        console.log(`Successfully converted ${libreOfficeSlides.length} slides with LibreOffice`);
-        return libreOfficeSlides;
+      await this.convertWithILovePDF(filePath, conversionId);
+    } catch (error: any) {
+      console.error('❌ iLovePDF API conversion failed:', error);
+      const errorMessage = error?.message || 'Unknown API error';
+      
+      // Provide clear error messages based on the failure type
+      if (errorMessage.includes('Authentication failed')) {
+        this.updateProgress(conversionId, 'error', 'API authentication failed. Please verify your iLovePDF credentials.');
+      } else if (errorMessage.includes('FormData') || errorMessage.includes('upload')) {
+        this.updateProgress(conversionId, 'error', 'File upload error. Please try uploading again.');
+      } else if (errorMessage.includes('404') || errorMessage.includes('NotFound')) {
+        this.updateProgress(conversionId, 'error', 'iLovePDF service unavailable. Please try again later.');
+      } else if (errorMessage.includes('credits') || errorMessage.includes('quota')) {
+        this.updateProgress(conversionId, 'error', 'iLovePDF quota exceeded. Please check your account status.');
+      } else {
+        this.updateProgress(conversionId, 'error', `iLovePDF conversion failed: ${errorMessage}`);
       }
-    } catch (error) {
-      console.log('LibreOffice not available, continuing with other methods...');
+      
+      throw new Error(`iLovePDF API conversion failed: ${errorMessage}`);
     }
-
-    // Method 3: Enhanced ZIP extraction as fallback
-    console.log('Using enhanced ZIP extraction as fallback...');
-    return await this.enhancedZipExtraction(filePath, settings);
   }
 
-  private async convertWithILovePDF(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
-    console.log('Converting PowerPoint using iLovePDF API...');
+  private async convertWithILovePDF(filePath: string, conversionId: string): Promise<void> {
+    console.log('🚀 Converting PowerPoint using iLovePDF API...');
     
     try {
       // Create output directory for this conversion
@@ -74,12 +77,16 @@ export class PPTXProcessor {
         fs.mkdirSync(outputDir, { recursive: true });
       }
 
+      this.updateProgress(conversionId, 'processing', 'Uploading file to iLovePDF...');
+
       // Convert PPTX to images using iLovePDF
       const imageFiles = await this.ilovePdfService.convertPowerPointToImages(filePath, outputDir);
       
       if (imageFiles.length === 0) {
         throw new Error('No images generated from PowerPoint file');
       }
+
+      this.updateProgress(conversionId, 'processing', `Processing ${imageFiles.length} slides...`);
 
       // Create slide data from the generated images
       const slides: SlideData[] = [];
@@ -111,8 +118,15 @@ export class PPTXProcessor {
         console.log(`Created slide ${slideNumber} from ${path.basename(imagePath)}`);
       }
 
-      console.log(`Successfully created ${slides.length} slides using iLovePDF API`);
-      return slides;
+      // Store slides data and complete processing
+      this.storeSlideData(conversionId, slides);
+      this.updateProgress(conversionId, 'generating', 'Creating SCORM package...');
+      
+      // Generate SCORM package
+      await this.generateSCORMPackage(conversionId, slides);
+      
+      this.updateProgress(conversionId, 'completed', `Successfully converted ${slides.length} slides using iLovePDF API`);
+      console.log(`✅ Successfully converted ${slides.length} slides using iLovePDF API`);
 
     } catch (error) {
       console.error('Error in iLovePDF conversion:', error);
@@ -120,7 +134,10 @@ export class PPTXProcessor {
     }
   }
 
-  private async renderSlidesComprehensive(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
+  // REMOVED: All fallback methods have been removed per user request
+  // Only iLovePDF API conversion is supported
+  
+  private async renderSlidesComprehensive_REMOVED() {
     try {
       console.log('Starting comprehensive slide rendering...');
       
@@ -813,7 +830,8 @@ export class PPTXProcessor {
     }
   }
 
-  private async convertWithLibreOffice(filePath: string, settings: ConversionSettings): Promise<SlideData[]> {
+  // REMOVED: LibreOffice fallback method removed per user request
+  private async convertWithLibreOffice_REMOVED() {
     try {
       const outputDir = path.join(this.workDir, 'libreoffice_output');
       if (!fs.existsSync(outputDir)) {
