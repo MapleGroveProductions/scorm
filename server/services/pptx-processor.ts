@@ -119,4 +119,16 @@ export class PPTXProcessor {
     // For now, return undefined as notes extraction requires complex PPTX parsing
     return undefined;
   }
+
+  async cleanup(): Promise<void> {
+    // Clean up temporary files and directories
+    try {
+      const outputDir = path.join(this.workDir, 'ilovepdf_output');
+      if (fs.existsSync(outputDir)) {
+        fs.rmSync(outputDir, { recursive: true, force: true });
+      }
+    } catch (error) {
+      // Cleanup errors are non-critical
+    }
+  }
 }

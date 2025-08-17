@@ -280,7 +280,7 @@ async function processConversion(conversionId: string, filePath: string, setting
     });
 
     // Cleanup temporary files
-    processor.cleanup();
+    await processor.cleanup();
     fs.rmSync(filePath, { force: true }); // Remove uploaded file
     
   } catch (error: any) {

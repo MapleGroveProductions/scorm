@@ -7,6 +7,8 @@ interface ConversionData {
   progress: number;
   slideCount?: number;
   fileSize: number;
+  fileName?: string;
+  outputPath?: string;
 }
 
 interface CompletionMessageProps {
@@ -19,13 +21,13 @@ export function CompletionMessage({ conversionId, selectedFile, onConversionComp
   const { data: conversion } = useQuery<ConversionData>({
     queryKey: ['/api/conversion', conversionId],
     refetchInterval: false, // No need to poll for completed conversions
-    enabled: !!conversionId,
-    onSuccess: (data) => {
-      if (data?.status === 'completed' && onConversionComplete) {
-        onConversionComplete();
-      }
-    }
+    enabled: !!conversionId
   });
+
+  // Handle conversion completion
+  if (conversion?.status === 'completed' && onConversionComplete) {
+    onConversionComplete();
+  }
 
   // Only show completion message when conversion is actually completed
   if (!conversion || conversion.status !== 'completed') {
@@ -104,7 +106,7 @@ export function CompletionMessage({ conversionId, selectedFile, onConversionComp
               className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold"
               data-testid="button-convert-another"
             >
-              Convert Another Course
+              Convert Another File
             </Button>
           </div>
         </div>
