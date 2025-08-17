@@ -21,7 +21,7 @@ export default function Converter() {
     <div className="min-h-screen bg-gray-50 font-sans">
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
@@ -43,7 +43,7 @@ export default function Converter() {
 
 
       {/* Main Content - Single Column Flow */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
         {/* Step 1: Upload PowerPoint File */}
         <div className="mb-8">
@@ -80,10 +80,8 @@ export default function Converter() {
           </div>
         )}
 
-
-
         {/* Bottom Information Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16 mb-8">
           
           {/* LMS Compatibility Info */}
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
@@ -198,7 +196,7 @@ export default function Converter() {
 
       {/* Footer */}
       <footer className="bg-white border-t border-gray-200 py-6 mt-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-sm text-gray-600">
             Powered by iLovePDF API • SCORM 1.2 Compliant • Universal LMS Compatibility
           </p>
