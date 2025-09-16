@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recording Session Guidelines - SCORM Player</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            color: #374151;
+        }
+        
+        .player-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            max-width: 100vw;
+            margin: 0;
+            overflow: hidden;
+        }
+        
+        .progress-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            flex-shrink: 0;
+        }
+        
+        .slide-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: #f8f9fa;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .slide-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+        
+        .slide-image.loading {
+            opacity: 0.7;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 20px;
+            background: white;
+            border-top: 1px solid #e9ecef;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .menu-container {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .nav-btn {
+            background: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 80px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background: #3367d6;
+            transform: translateY(-1px);
+        }
+        
+        .nav-btn:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .complete-btn {
+            background: #34a853;
+            font-weight: 600;
+        }
+        
+        .complete-btn:hover:not(:disabled) {
+            background: #2d8f47;
+        }
+        
+        .menu-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hamburger-btn {
+            background: none;
+            border: none;
+            color: #4b5563;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+        }
+        
+        .hamburger-btn:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            bottom: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            min-width: 160px;
+            z-index: 1000;
+            margin-bottom: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(4px);
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .dropdown-item:hover {
+            background: #f9fafb;
+        }
+        
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .dropdown-item:only-child {
+            border-radius: 8px;
+        }
+        
+        /* Full Screen Styles */
+        .player-container.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            background: #000;
+            transition: all 0.3s ease;
+        }
+        
+        .player-container.fullscreen .progress-section,
+        .player-container.fullscreen .controls {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .player-container.fullscreen .slide-container {
+            background: #000;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .player-container.fullscreen .slide-image {
+            width: 100vw;
+            height: 100vh;
+            max-width: 100vw;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+        
+        /* Full Screen Exit Button */
+        .fullscreen-exit {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fullscreen-exit:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+        
+        .fullscreen-exit.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Fullscreen hover zone for exit button */
+        .fullscreen-hover-zone {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 100px;
+            z-index: 9998;
+            pointer-events: none;
+        }
+        
+        .player-container.fullscreen .fullscreen-hover-zone {
+            pointer-events: all;
+        }
+        
+        .progress-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .progress-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .slide-counter {
+            font-weight: 600;
+            color: #374151;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .progress-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            max-width: 300px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+        
+        .slide-notes {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        
+        .slide-notes h4 {
+            margin-bottom: 12px;
+            color: #374151;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .completion-badge {
+            background: #10b981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e5e7eb;
+            border-top: 2px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .player-container {
+                padding: 10px;
+                gap: 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .nav-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .progress-info {
+                width: 100%;
+            }
+            
+            .slide-container {
+                padding: 0;
+            }
+            
+            .slide-wrapper {
+                max-width: 100%;
+                max-height: 100%;
+            }
+            
+            .slide-image {
+                max-width: 100%;
+                max-height: 100%;
+            }
+            
+            .progress-section {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px 10px;
+            }
+            
+            .progress-left {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+            }
+            
+            .progress-right {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .progress-container {
+                max-width: 100%;
+            }
+            
+            .controls {
+                padding: 15px 10px;
+                gap: 10px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-container {
+                position: static;
+                transform: none;
+                margin-top: 10px;
+            }
+            
+            .fullscreen-exit {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .fullscreen-hover-zone {
+                width: 120px;
+                height: 80px;
+            }
+            
+            .nav-btn {
+                min-width: 70px;
+                font-size: 13px;
+                padding: 8px 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slide-container {
+                padding: 0;
+            }
+            
+            .slide-image {
+                max-width: 100%;
+                max-height: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+            
+            .slide-container {
+                max-height: 55vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="player-container" id="playerContainer">
+        <!-- Full Screen Exit Button -->
+        <button id="fullscreenExit" class="fullscreen-exit" title="Exit fullscreen (ESC)">
+            ✕
+        </button>
+        
+        <!-- Fullscreen Hover Zone -->
+        <div id="fullscreenHoverZone" class="fullscreen-hover-zone"></div>
+        
+        <!-- Progress Section (Top) -->
+        <div class="progress-section">
+            <div class="progress-left">
+                <div id="slideCounter" class="slide-counter">Slide 1 of 4</div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill" style="width: 25%"></div>
+                    </div>
+                    <div id="progressText" class="progress-text">25% Complete</div>
+                </div>
+            </div>
+            <div class="progress-right">
+                <div id="completionBadge" class="completion-badge" style="display: none;">
+                    ✓ Course Complete
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide Display (Center) -->
+        <div class="slide-container">
+            <div class="slide-wrapper">
+                <img id="slideImage" class="slide-image" src="slides/slide_001.png" alt="Slide 1" onerror="handleImageError(this)">
+            </div>
+        </div>
+        
+        <!-- Navigation Controls (Bottom) -->
+        <div class="controls">
+            <div class="nav-buttons">
+                <button id="prevBtn" class="nav-btn" title="Previous slide">
+                    ← Previous
+                </button>
+                <button id="nextBtn" class="nav-btn" title="Next slide">
+                    Next →
+                </button>
+            </div>
+            <div class="menu-container">
+                <button id="hamburgerBtn" class="hamburger-btn" title="Menu options">
+                    ☰
+                </button>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <button class="dropdown-item" onclick="toggleFullscreen()">
+                        <span>⛶</span>
+                        <span>Full Screen</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="slideNotes" class="slide-notes" style="display: none;">
+            <h4>📝 Slide Notes</h4>
+            <div id="notesContent"></div>
+        </div>
+        
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <strong>Error:</strong> <span id="errorText"></span>
+        </div>
+    </div>
+
+    <script src="scorm-api.js"></script>
+    <script>
+        class SCORMPlayer {
+            constructor() {
+                this.currentSlide = 1;
+                this.totalSlides = 4;
+                this.slides = [{"slideNumber":1,"notes":null},{"slideNumber":2,"notes":null},{"slideNumber":3,"notes":null},{"slideNumber":4,"notes":null}];
+                this.settings = {"imageQuality":"high","includeNotes":true,"autoAdvance":"manual","mobileOptimization":"standard"};
+                this.courseTitle = 'Recording Session Guidelines';
+                this.isCompleted = false;
+                
+                this.initializeSCORM();
+                this.initializePlayer();
+                this.restoreProgress();
+            }
+            
+            initializeSCORM() {
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        const result = scormAPI.Initialize();
+                        if (result === 'true') {
+                            console.log('SCORM API initialized successfully');
+                            // Set initial values
+                            scormAPI.SetValue('cmi.core.lesson_status', 'incomplete');
+                            scormAPI.SetValue('cmi.core.score.min', '0');
+                            scormAPI.SetValue('cmi.core.score.max', '100');
+                            scormAPI.Commit();
+                        } else {
+                            console.warn('SCORM API initialization failed');
+                        }
+                    } else {
+                        console.warn('SCORM API not available - running in preview mode');
+                    }
+                } catch (error) {
+                    console.error('SCORM initialization error:', error);
+                    this.showError('SCORM initialization failed. Course may not track progress properly.');
+                }
+            }
+            
+            initializePlayer() {
+                // Get DOM elements
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.slideImage = document.getElementById('slideImage');
+                this.slideCounter = document.getElementById('slideCounter');
+                this.progressFill = document.getElementById('progressFill');
+                this.progressText = document.getElementById('progressText');
+                this.slideNotes = document.getElementById('slideNotes');
+                this.notesContent = document.getElementById('notesContent');
+                this.completionBadge = document.getElementById('completionBadge');
+                
+                // Add debouncing for navigation buttons
+                this.isNavigating = false;
+                this.navigationCooldown = 300; // 300ms debounce
+                
+                // Add event listeners with debouncing
+                this.prevBtn.addEventListener('click', () => this.debouncedPreviousSlide());
+                this.nextBtn.addEventListener('click', () => this.debouncedNextSlide());
+                
+                // Hamburger menu setup
+                this.hamburgerBtn = document.getElementById('hamburgerBtn');
+                this.dropdownMenu = document.getElementById('dropdownMenu');
+                this.setupHamburgerMenu();
+                
+                // Full screen setup
+                this.playerContainer = document.getElementById('playerContainer');
+                this.fullscreenExit = document.getElementById('fullscreenExit');
+                this.fullscreenHoverZone = document.getElementById('fullscreenHoverZone');
+                this.setupFullscreenControls();
+                
+                // Keyboard navigation with debouncing
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft' && !this.prevBtn.disabled) {
+                        this.debouncedPreviousSlide();
+                    } else if (e.key === 'ArrowRight' && !this.nextBtn.disabled) {
+                        this.debouncedNextSlide();
+                    }
+                });
+                
+                // Initial display update
+                this.updateDisplay();
+                this.updateProgress();
+            }
+            
+            restoreProgress() {
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        const savedLocation = scormAPI.GetValue('cmi.core.lesson_location');
+                        if (savedLocation && !isNaN(parseInt(savedLocation))) {
+                            this.currentSlide = parseInt(savedLocation);
+                            this.updateDisplay();
+                            this.updateProgress();
+                        }
+                        
+                        const lessonStatus = scormAPI.GetValue('cmi.core.lesson_status');
+                        if (lessonStatus === 'completed') {
+                            this.isCompleted = true;
+                            this.showCompletionBadge();
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error restoring progress:', error);
+                }
+            }
+            
+            nextSlide() {
+                if (this.currentSlide < this.totalSlides && !this.isNavigating) {
+                    this.isNavigating = true;
+                    this.currentSlide++;
+                    this.updateDisplay();
+                    this.updateProgress();
+                    this.updateSCORM();
+                    
+                    // Reset navigation lock after cooldown
+                    setTimeout(() => {
+                        this.isNavigating = false;
+                    }, this.navigationCooldown);
+                    
+                    // Auto-advance logic - only advance if explicitly enabled and not manual
+                    if (this.settings.autoAdvance && this.settings.autoAdvance !== 'manual' && this.currentSlide < this.totalSlides) {
+                        const advanceTime = {
+                            '5sec': 5000,
+                            '10sec': 10000,
+                            '15sec': 15000,
+                            '30sec': 30000
+                        }[this.settings.autoAdvance];
+                        
+                        if (advanceTime) {
+                            setTimeout(() => {
+                                if (this.currentSlide < this.totalSlides && this.settings.autoAdvance !== 'manual') {
+                                    this.nextSlide();
+                                }
+                            }, advanceTime);
+                        }
+                    }
+                }
+            }
+            
+            debouncedPreviousSlide() {
+                if (this.isNavigating) return;
+                this.previousSlide();
+            }
+            
+            debouncedNextSlide() {
+                if (this.isNavigating) return;
+                this.nextSlide();
+            }
+            
+            previousSlide() {
+                if (this.currentSlide > 1 && !this.isNavigating) {
+                    this.isNavigating = true;
+                    this.currentSlide--;
+                    this.updateDisplay();
+                    this.updateProgress();
+                    this.updateSCORM();
+                    
+                    // Reset navigation lock after cooldown
+                    setTimeout(() => {
+                        this.isNavigating = false;
+                    }, this.navigationCooldown);
+                }
+            }
+            
+            updateDisplay() {
+                const slideNum = this.currentSlide.toString().padStart(3, '0');
+                const newSrc = `slides/slide_${slideNum}.png`;
+                
+                // Add loading state
+                this.slideImage.classList.add('loading');
+                
+                // Update image with error handling
+                this.slideImage.onload = () => {
+                    this.slideImage.classList.remove('loading');
+                };
+                
+                this.slideImage.src = newSrc;
+                this.slideImage.alt = `Slide ${this.currentSlide} of ${this.totalSlides}`;
+                
+                // Update counter
+                this.slideCounter.textContent = `Slide ${this.currentSlide} of ${this.totalSlides}`;
+                
+                // Update navigation buttons
+                this.prevBtn.disabled = this.currentSlide === 1;
+                this.nextBtn.disabled = this.currentSlide === this.totalSlides;
+                
+                if (this.currentSlide === this.totalSlides) {
+                    this.nextBtn.innerHTML = 'Complete Course';
+                    this.nextBtn.classList.add('complete-btn');
+                } else {
+                    this.nextBtn.innerHTML = 'Next →';
+                    this.nextBtn.classList.remove('complete-btn');
+                }
+                
+                // Update slide notes
+                this.updateSlideNotes();
+                
+                // Hide error message if visible
+                this.hideError();
+            }
+            
+            updateSlideNotes() {
+                const slideData = this.slides.find(s => s.slideNumber === this.currentSlide);
+                if (this.settings.includeNotes && slideData && slideData.notes && slideData.notes.trim()) {
+                    this.notesContent.textContent = slideData.notes;
+                    this.slideNotes.style.display = 'block';
+                } else {
+                    this.slideNotes.style.display = 'none';
+                }
+            }
+            
+            updateProgress() {
+                const progressPercentage = Math.round((this.currentSlide / this.totalSlides) * 100);
+                this.progressFill.style.width = progressPercentage + '%';
+                this.progressText.textContent = `${progressPercentage}% Complete`;
+                
+                // Check for completion
+                if (this.currentSlide === this.totalSlides && !this.isCompleted) {
+                    setTimeout(() => {
+                        this.markComplete();
+                    }, 1000);
+                }
+            }
+            
+            updateSCORM() {
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        const progressPercentage = Math.round((this.currentSlide / this.totalSlides) * 100);
+                        scormAPI.SetValue('cmi.core.lesson_location', this.currentSlide.toString());
+                        scormAPI.SetValue('cmi.core.score.raw', progressPercentage.toString());
+                        
+                        if (progressPercentage > 0) {
+                            scormAPI.SetValue('cmi.core.lesson_status', 'incomplete');
+                        }
+                        
+                        scormAPI.Commit();
+                    }
+                } catch (error) {
+                    console.error('SCORM update error:', error);
+                }
+            }
+            
+            markComplete() {
+                this.isCompleted = true;
+                try {
+                    if (typeof scormAPI !== 'undefined') {
+                        scormAPI.SetValue('cmi.core.lesson_status', 'completed');
+                        scormAPI.SetValue('cmi.core.score.raw', '100');
+                        scormAPI.Commit();
+                        console.log('Course marked as completed');
+                    }
+                    this.showCompletionBadge();
+                } catch (error) {
+                    console.error('Error marking course complete:', error);
+                }
+            }
+            
+            showCompletionBadge() {
+                this.completionBadge.style.display = 'inline-flex';
+            }
+            
+            showError(message) {
+                const errorMessage = document.getElementById('errorMessage');
+                const errorText = document.getElementById('errorText');
+                errorText.textContent = message;
+                errorMessage.style.display = 'block';
+            }
+            
+            hideError() {
+                const errorMessage = document.getElementById('errorMessage');
+                errorMessage.style.display = 'none';
+            }
+            
+            setupHamburgerMenu() {
+                // Toggle dropdown menu on hamburger button click
+                this.hamburgerBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.toggleDropdown();
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!this.dropdownMenu.contains(e.target) && !this.hamburgerBtn.contains(e.target)) {
+                        this.hideDropdown();
+                    }
+                });
+                
+                // Close dropdown on escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.hideDropdown();
+                    }
+                });
+            }
+            
+            toggleDropdown() {
+                if (this.dropdownMenu.classList.contains('show')) {
+                    this.hideDropdown();
+                } else {
+                    this.showDropdown();
+                }
+            }
+            
+            showDropdown() {
+                this.dropdownMenu.classList.add('show');
+            }
+            
+            hideDropdown() {
+                this.dropdownMenu.classList.remove('show');
+            }
+            
+            setupFullscreenControls() {
+                // Full screen exit button
+                this.fullscreenExit.addEventListener('click', () => this.exitFullscreen());
+                
+                // Hover zone for showing exit button
+                this.fullscreenHoverZone.addEventListener('mouseenter', () => {
+                    if (document.fullscreenElement) {
+                        this.fullscreenExit.classList.add('show');
+                    }
+                });
+                
+                this.fullscreenHoverZone.addEventListener('mouseleave', () => {
+                    this.fullscreenExit.classList.remove('show');
+                });
+                
+                // Listen for fullscreen changes
+                document.addEventListener('fullscreenchange', () => this.handleFullscreenChange());
+                
+                // ESC key support
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && document.fullscreenElement) {
+                        this.exitFullscreen();
+                    }
+                });
+            }
+            
+            handleFullscreenChange() {
+                if (document.fullscreenElement) {
+                    // Entered fullscreen
+                    this.playerContainer.classList.add('fullscreen');
+                } else {
+                    // Exited fullscreen
+                    this.playerContainer.classList.remove('fullscreen');
+                    this.fullscreenExit.classList.remove('show');
+                }
+            }
+            
+            exitFullscreen() {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen().catch(err => {
+                        console.error('Error exiting fullscreen:', err);
+                    });
+                }
+            }
+        }
+        
+        // Global error handler for images
+        function handleImageError(img) {
+            img.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yMDAgMTAwVjIwME0xNTAgMTUwSDI1ME0xNzUgMTI1TDIyNSAxNzVNMjI1IDEyNUwxNzUgMTc1IiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkI3Mjg0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCI+U2xpZGUgbm90IGZvdW5kPC90ZXh0Pgo8L3N2Zz4K';
+            img.alt = 'Slide not found';
+        }
+        
+        // Global fullscreen toggle function
+        function toggleFullscreen() {
+            try {
+                if (!document.fullscreenElement) {
+                    // Enter fullscreen on the player container
+                    const playerContainer = document.getElementById('playerContainer');
+                    playerContainer.requestFullscreen().then(() => {
+                        console.log('Entered fullscreen mode');
+                    }).catch(err => {
+                        console.error('Error attempting to enable fullscreen:', err);
+                        // Fallback to document fullscreen
+                        document.documentElement.requestFullscreen().catch(fallbackErr => {
+                            console.error('Fallback fullscreen also failed:', fallbackErr);
+                        });
+                    });
+                } else {
+                    // Exit fullscreen
+                    document.exitFullscreen().then(() => {
+                        console.log('Exited fullscreen mode');
+                    }).catch(err => {
+                        console.error('Error attempting to exit fullscreen:', err);
+                    });
+                }
+                
+                // Hide dropdown menu after action
+                const dropdown = document.getElementById('dropdownMenu');
+                if (dropdown) {
+                    dropdown.classList.remove('show');
+                }
+            } catch (error) {
+                console.error('Fullscreen API not supported:', error);
+                alert('Fullscreen mode is not supported by your browser.');
+            }
+        }
+        
+        // Initialize player when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                new SCORMPlayer();
+            } catch (error) {
+                console.error('Failed to initialize SCORM player:', error);
+                document.querySelector('.player-container').innerHTML = 
+                    '<div class="error-message" style="display: block;"><strong>Error:</strong> Failed to initialize course player.</div>';
+            }
+        });
+        
+        // Handle page unload
+        window.addEventListener('beforeunload', function() {
+            try {
+                if (typeof scormAPI !== 'undefined') {
+                    scormAPI.Terminate();
+                }
+            } catch (error) {
+                console.warn('SCORM termination error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
