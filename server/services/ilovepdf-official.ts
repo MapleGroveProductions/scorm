@@ -5,7 +5,7 @@ import * as yauzl from 'yauzl';
 // @ts-ignore - No types available for iLovePDF Node.js library
 import ILovePDFApi from '@ilovepdf/ilovepdf-nodejs';
 // @ts-ignore 
-import ILovePDFFile from '@ilovepdf/ilovepdf-nodejs/ILovePDFFile';
+import ILovePDFFile from '@ilovepdf/ilovepdf-nodejs/ILovePDFFile.js';
 
 /**
  * Optimized iLovePDF service with minimal logging and proper error handling

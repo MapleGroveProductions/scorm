@@ -4,7 +4,7 @@ import * as path from 'path';
 // @ts-ignore - No types available for iLovePDF Node.js library
 import ILovePDFApi from '@ilovepdf/ilovepdf-nodejs';
 // @ts-ignore 
-import ILovePDFFile from '@ilovepdf/ilovepdf-nodejs/ILovePDFFile';
+import ILovePDFFile from '@ilovepdf/ilovepdf-nodejs/ILovePDFFile.js';
 
 export class OfficialILovePDFService {
   private api: any;
